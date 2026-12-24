@@ -1,0 +1,3379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self';">
+  <title>شجرة عائلة خليل | المنصة التفاعلية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f4c5c;
+      --primary-light: #1c7c94;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --whatsapp: #16a34a;
+      --scale: 1;
+
+      --b-salama: #0f766e;
+      --b-abdo: #1d4ed8;
+      --b-ali: #b45309;
+      --b-ahmed: #6d28d9;
+      --b-sherbiny: #be123c;
+    }
+
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; font-size: calc(14px * var(--scale)); }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #09303a);
+      color: #fff;
+      padding: 14px 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { flex: 1; min-width: 0; }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brand h1 { margin: 0; font-size: calc(20px * var(--scale)); font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; }
+    .ashraf-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.24), rgba(251, 191, 36, 0.16));
+      border: 1px solid rgba(252, 211, 77, 0.6);
+      color: #fde68a;
+      font-size: calc(11px * var(--scale));
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .branches-subtitle {
+      margin: 4px 0 0;
+      font-size: calc(12px * var(--scale));
+      font-weight: 700;
+      color: #e2e8f0;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions { display: flex; gap: 4px; align-items: center; flex-wrap: nowrap; flex-shrink: 0; }
+    .font-controls { display: flex; gap: 2px; background: rgba(255,255,255,0.12); padding: 2px; border-radius: 7px; }
+    .font-btn {
+      background: transparent; color: #fff; border: none; padding: 2px 5px;
+      border-radius: 5px; cursor: pointer; font-weight: 800; font-size: 11px; line-height: 1.2;
+    }
+    .font-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      margin-top: 10px;
+      padding: 6px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .nav-btn {
+      flex: 1 1 auto;
+      min-width: fit-content;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: calc(12px * var(--scale));
+      font-weight: 700;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      header { padding: 12px 12px; }
+      .nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .nav-btn {
+        padding: 8px 6px;
+        font-size: 11.5px;
+      }
+      .nav-btn-cta {
+        grid-column: span 2;
+      }
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.14); color: #fff; }
+    .nav-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .nav-btn-cta:not(.active) {
+      background: rgba(20, 184, 166, 0.28);
+      border-color: rgba(94, 234, 212, 0.55);
+      color: #fff;
+    }
+    .nav-btn-cta:not(.active):hover {
+      background: rgba(20, 184, 166, 0.45);
+    }
+    .badge {
+      background: #ef4444; color: #fff; border-radius: 99px;
+      padding: 1px 6px; font-size: 10px; font-weight: 700;
+    }
+
+    .container { max-width: 1100px; margin: 16px auto; padding: 0 12px; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .btn {
+      padding: 8px 14px; border-radius: 10px; border: none;
+      cursor: pointer; font-weight: 700; font-size: calc(13px * var(--scale)); transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-whatsapp { background: #16a34a; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline.active-mode { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-sm { padding: 5px 10px; font-size: calc(12px * var(--scale)); border-radius: 8px; }
+
+    .toolbar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1; min-width: 200px; padding: 9px 12px;
+      border: 1.5px solid var(--border); border-radius: 10px; font-size: calc(14px * var(--scale));
+    }
+    .search-input:focus { outline: none; border-color: var(--primary); }
+
+    /* Breadcrumb for Drill-Down */
+    .breadcrumb-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      background: #f8fafc; border: 1px solid var(--border);
+      padding: 9px 12px; border-radius: 10px; margin-bottom: 12px;
+      font-size: calc(13px * var(--scale)); font-weight: 700;
+    }
+    .crumb {
+      color: var(--primary); cursor: pointer; padding: 2px 8px;
+      border-radius: 6px; background: #fff; border: 1px solid #cbd5e1;
+    }
+    .crumb.current { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .crumb-sep { color: var(--muted); font-size: 11px; }
+
+    /* Drill-Down Compact Grid */
+    .drill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .drill-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .drill-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .drill-card.highlighted { background: #fefce8; border-color: #eab308; }
+    .mini-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: calc(14px * var(--scale)); background: #f1f5f9;
+    }
+    .drill-card h4 { margin: 0; font-size: calc(14px * var(--scale)); font-weight: 800; color: var(--text); }
+    .drill-meta { font-size: calc(11px * var(--scale)); color: var(--muted); display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+
+    /* Compact List View */
+    .compact-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border: 1px solid var(--border); border-right: 4px solid var(--primary);
+      border-radius: 10px; margin-bottom: 6px; background: #fff; cursor: pointer; gap: 8px;
+    }
+    .compact-row.highlighted { background: #fefce8; border-color: #eab308; }
+    .compact-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: calc(13px * var(--scale)); }
+    .compact-name { font-weight: 700; color: var(--text); }
+
+    /* Vertical Lineage Search Result */
+    .v-result-card {
+      background: #fff; border: 1.5px solid var(--border); border-right: 5px solid var(--primary);
+      border-radius: 12px; padding: 14px; margin-bottom: 12px; cursor: pointer;
+    }
+    .v-lineage {
+      display: flex; flex-direction: column; gap: 4px;
+      margin-top: 8px; padding-right: 12px; border-right: 2px dashed #cbd5e1;
+    }
+    .v-step {
+      font-size: calc(13px * var(--scale)); display: flex; align-items: center; gap: 6px; cursor: pointer;
+    }
+    .v-step.self { font-size: calc(15px * var(--scale)); font-weight: 800; color: var(--primary); }
+    .v-step .role { font-size: 11px; color: var(--muted); background: #f1f5f9; padding: 1px 6px; border-radius: 6px; }
+
+    .gen-badge { background: #f1f5f9; color: #475569; font-size: 10px; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+    .maternal-badge { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; font-size: 10px; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+    .lineage-selector { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .lineage-opt {
+      flex: 1; min-width: 150px; border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: calc(13px * var(--scale)); background: #fff; transition: 0.15s;
+    }
+    .lineage-opt:hover { border-color: var(--primary); background: #f8fafc; }
+    .lineage-opt input { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+    .not-family-box {
+      background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px;
+      padding: 24px 16px; text-align: center; color: var(--text); margin-top: 10px;
+    }
+    .deceased-badge { background: #334155; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 6px; }
+    .b-tag { display: inline-block; padding: 2px 9px; border-radius: 99px; color: #fff; font-size: 11px; font-weight: 700; }
+    .dup-warn { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+
+    /* Form Grid */
+    .form-section-title {
+      font-size: calc(14px * var(--scale)); font-weight: 800; color: var(--primary);
+      border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; margin: 16px 0 10px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .form-group label { display: block; font-size: calc(13px * var(--scale)); font-weight: 700; margin-bottom: 4px; }
+    .req { color: var(--danger); }
+    .form-control {
+      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: calc(14px * var(--scale)); background: #fff;
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); }
+    .marital-box {
+      background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px;
+      padding: 12px; margin-top: 10px;
+    }
+    .child-dyn-row {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin-top: 8px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; align-items: end;
+    }
+    .relative-row {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-bottom: 8px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px; align-items: end;
+    }
+
+    /* KPI & Stats */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-card { background: #fff; border-radius: 12px; padding: 14px; border: 1px solid var(--border); text-align: center; }
+    .kpi-card .num { font-size: calc(24px * var(--scale)); font-weight: 800; color: var(--primary); }
+    .kpi-card .lbl { font-size: calc(12px * var(--scale)); color: var(--muted); font-weight: 600; }
+
+    .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: calc(13px * var(--scale)); }
+    .stat-bar-wrap { flex: 1; height: 8px; background: #f1f5f9; border-radius: 99px; margin: 0 10px; overflow: hidden; }
+    .stat-bar { height: 100%; background: var(--primary); border-radius: 99px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: calc(13px * var(--scale)); }
+    th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-weight: 800; color: var(--primary); white-space: nowrap; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; max-width: 480px; width: 100%;
+      padding: 18px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px;
+    }
+    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+
+    .lineage-box { background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+    .lineage-title { font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+
+    .rel-result {
+      background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 12px;
+      padding: 14px; margin-top: 14px;
+    }
+
+    #toast {
+      position: fixed; bottom: 20px; left: 20px; background: #0f172a; color: #fff;
+      padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      display: none; z-index: 300; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #2dd4bf;
+      --primary-light: #5eead4;
+      background-color: #0b1120 !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark header {
+      background: linear-gradient(135deg, #042f2e, #020617);
+      border-bottom: 1px solid #1e293b;
+    }
+    body.dark .nav-tabs {
+      background: rgba(15, 23, 42, 0.7);
+      border-color: rgba(148, 163, 184, 0.2);
+    }
+    body.dark .nav-btn.active {
+      background: #2dd4bf;
+      color: #042f2e;
+    }
+    body.dark .card,
+    body.dark .drill-card,
+    body.dark .compact-row,
+    body.dark .v-result-card,
+    body.dark .kpi-card,
+    body.dark .modal,
+    body.dark .lineage-opt,
+    body.dark .child-dyn-row,
+    body.dark .relative-row {
+      background: #111827 !important;
+      color: #e2e8f0 !important;
+      border-color: #1f2937 !important;
+    }
+    body.dark .drill-card h4,
+    body.dark .compact-name,
+    body.dark .v-step.self,
+    body.dark .kpi-card .num,
+    body.dark .form-section-title {
+      color: #f8fafc !important;
+    }
+    body.dark .form-control,
+    body.dark .search-input,
+    body.dark .breadcrumb-bar,
+    body.dark .marital-box,
+    body.dark .not-family-box,
+    body.dark th {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark .form-control::placeholder,
+    body.dark .search-input::placeholder {
+      color: #64748b;
+    }
+    body.dark td {
+      border-bottom-color: #1f2937;
+      color: #e2e8f0;
+    }
+    body.dark .crumb {
+      background: #1e293b;
+      border-color: #334155;
+      color: #5eead4;
+    }
+    body.dark .crumb.current {
+      background: #2dd4bf;
+      color: #042f2e;
+      border-color: #2dd4bf;
+    }
+    body.dark .lineage-box {
+      background: #042f2e !important;
+      border-color: #0f766e !important;
+      color: #ccfbf1 !important;
+    }
+    body.dark .lineage-title { color: #5eead4 !important; }
+    body.dark .rel-result {
+      background: #0c2a44 !important;
+      border-color: #0284c7 !important;
+      color: #e0f2fe !important;
+    }
+    body.dark .gen-badge {
+      background: #1e293b !important;
+      color: #cbd5e1 !important;
+    }
+    body.dark .stat-bar-wrap {
+      background: #1e293b;
+    }
+    body.dark .mini-avatar {
+      background: #0f172a !important;
+      border: 1px solid #334155;
+    }
+    body.dark .btn-primary {
+      background: #0d9488;
+      color: #ffffff;
+    }
+    body.dark .btn-primary:hover {
+      background: #14b8a6;
+    }
+    body.dark .btn-outline {
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+    body.dark .btn-outline.active-mode {
+      background: #2dd4bf;
+      color: #042f2e;
+      border-color: #2dd4bf;
+    }
+    body.dark .v-step .role {
+      background: #1e293b;
+      color: #94a3b8;
+    }
+    body.dark footer {
+      border-top-color: #1e293b !important;
+      color: #94a3b8 !important;
+    }
+
+
+    .bold-arrow {
+      font-weight: 900;
+      font-size: calc(15px * var(--scale));
+      color: var(--primary);
+      display: inline-block;
+      margin-left: 4px;
+      line-height: 1;
+    }
+    .preamble-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(15, 76, 92, 0.06));
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: calc(12.5px * var(--scale));
+      line-height: 1.9;
+      color: var(--text);
+    }
+    body.dark .preamble-box {
+      background: rgba(245, 158, 11, 0.09);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+    }
+    @media print {
+      header, .toolbar, .btn, .nav-tabs, footer, #toast, .modal-backdrop, .header-actions {
+        display: none !important;
+      }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .card, .rel-result, .lineage-box, .preamble-box {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-title-row">
+        <h1>شجرة عائلة خليل</h1>
+        <span class="ashraf-badge">✨ الأشراف — ذرية رسول الله ﷺ</span>
+      </div>
+      <p class="branches-subtitle">سلامه • عبده • البدري • الشربيني • خليل</p>
+    </div>
+    <div class="header-actions">
+      <div class="font-controls" title="تكبير أو تصغير الخط">
+        <button class="font-btn" onclick="changeFontScale(-0.1)">A-</button>
+        <button class="font-btn" onclick="changeFontScale(0.1)">A+</button>
+      </div>
+      <button class="font-btn" id="darkModeBtn" title="الوضع الداكن / الفاتح" style="background:rgba(255,255,255,0.12); padding:3px 6px; border-radius:7px; font-size:12px;" onclick="toggleDarkMode()">🌙</button>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-btn nav-btn-cta" onclick="switchView('submit')">➕ أضف بياناتك</button>
+      <button class="nav-btn active" onclick="switchView('tree')">🌳 الشجرة</button>
+      <button class="nav-btn" onclick="switchView('relation')">🤝 صلة القرابة</button>
+      <button class="nav-btn" onclick="switchView('fullname')">📜 اسمي بالكامل</button>
+      <button class="nav-btn" onclick="switchView('stats')">📊 الإحصائيات</button>
+      <button class="nav-btn" onclick="openAdminTab()">🛡️ الأدمن <span id="pendingBadge" class="badge" style="display:none">0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. Tree View -->
+  <section id="view-tree" class="view active">
+    <div class="card">
+      <div class="toolbar">
+        <input type="text" id="treeSearch" maxlength="100" class="search-input" placeholder="🔍 ابحث بالاسم أو الوظيفة أو المدينة (بدون همزات)..." oninput="renderTree()">
+        <div style="display:flex; gap:6px;">
+          <button id="modeDrillBtn" class="btn btn-outline btn-sm active-mode" onclick="setDisplayMode('drill')">عرض جيل بجيل</button>
+          <button id="modeListBtn" class="btn btn-outline btn-sm" onclick="setDisplayMode('list')">قائمة مضغوطة</button>
+        </div>
+      </div>
+      <div id="treeContainer"></div>
+    </div>
+  </section>
+
+  <!-- 2. Relation Finder View -->
+  <section id="view-relation" class="view">
+    <div class="card">
+      <h2 style="margin-top:0; font-size:calc(18px * var(--scale)); color:var(--primary)">🤝 حاسبة صلة القرابة</h2>
+      <p style="font-size:calc(13px * var(--scale)); color:var(--muted); margin-top:-6px">
+        اختر أي شخصين من شجرة عائلة خليل لمعرفة أقرب جد مشترك وصلة القرابة بينهما فوراً.
+      </p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>الشخص الأول</label>
+          <select id="relPersonA" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label>الشخص الثاني</label>
+          <select id="relPersonB" class="form-control"></select>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-primary" onclick="calculateRelation()">احسب صلة القرابة</button>
+      </div>
+      <div id="relationOutput"></div>
+    </div>
+  </section>
+
+
+  <!-- 2b. Full Name View -->
+  <section id="view-fullname" class="view">
+    <div class="card">
+      <h2 style="margin-top:0; font-size:calc(18px * var(--scale)); color:var(--primary)">📜 عرض اسمي بالكامل (سلسلة النسب)</h2>
+      <p style="font-size:calc(13px * var(--scale)); color:var(--muted); margin-top:-6px">
+        اختر اسمك من القائمة ليعرض لك الاسم المتسلسل بالكامل حتى الجد الأكبر علي الدين خليل مع إمكانية النسخ أو المشاركة.
+      </p>
+      <div class="form-group">
+        <label>اختر اسمك</label>
+        <select id="fullNameSelect" class="form-control" onchange="renderFullNameCard()"></select>
+      </div>
+      <div id="fullNameOutput"></div>
+    </div>
+  </section>
+
+  <!-- 3. Stats View -->
+  <section id="view-stats" class="view">
+    <div class="kpi-grid" id="statsKPIs"></div>
+    <div class="form-grid">
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary)">👥 توزيع المجموعات</h3>
+        <div id="branchStats"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary)">🔢 توزيع الأجيال</h3>
+        <div id="genStats"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary)">⭐ أكثر الأسماء تكراراً</h3>
+        <div id="nameStats"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary)">📍 المدن والوظائف</h3>
+        <div id="cityStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Submission Form View -->
+  <section id="view-submit" class="view">
+    <div class="card">
+      <h2 style="margin-top:0; font-size:calc(18px * var(--scale)); color:var(--primary)">إضافة بيانات فرد جديد لشجرة عائلة خليل</h2>
+      <p style="font-size:calc(13px * var(--scale)); color:var(--muted); margin-top:-6px">
+        يرجى ملء البيانات الأساسية بدقة. لن تظهر البيانات في الشجرة إلا بعد مراجعتها واعتمادها من مسؤول النظام.
+      </p>
+
+      <form id="memberForm" onsubmit="handleMemberSubmit(event)">
+        <div class="form-section-title">أولاً: صلة القرابة بشجرة عائلة خليل</div>
+        <div class="lineage-selector">
+          <label class="lineage-opt">
+            <input type="radio" name="lineageType" value="أب" checked onchange="toggleLineageType()">
+            <span>🟢 من ناحية الأب</span>
+          </label>
+          <label class="lineage-opt">
+            <input type="radio" name="lineageType" value="أم" onchange="toggleLineageType()">
+            <span>🟣 من ناحية الأم</span>
+          </label>
+          <label class="lineage-opt">
+            <input type="radio" name="lineageType" value="غير منتمي" onchange="toggleLineageType()">
+            <span>⚪ لا أنتمي للعائلة</span>
+          </label>
+        </div>
+
+        <div id="notFamilyMessage" class="not-family-box" style="display:none;">
+          <h3 style="margin:0 0 8px; color:var(--primary)">شكراً لتواصلك!</h3>
+          <p style="margin:0; font-size:14px; color:var(--muted);">هذا الموقع مخصص لتوثيق أفراد وذرية شجرة عائلة خليل فقط.</p>
+        </div>
+
+        <div id="familyFormFields">
+        <div class="form-section-title">ثانياً: البيانات الأساسية</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label id="fBranchLabel">الاسم الأساسي (المجموعة) <span class="req">*</span></label>
+            <select id="fBranch" class="form-control" required onchange="populateParentDropdown()">
+              <option value="">-- اختر --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الاسم الأول <span class="req">*</span></label>
+            <input type="text" id="fFirstName" maxlength="50" class="form-control" placeholder="مثال: محمد" required oninput="updateFullNamePreview()">
+          </div>
+          <div class="form-group">
+            <label id="fParentLabel">الأب مسجل مسبقاً؟ (للربط المباشر)</label>
+            <select id="fParentId" class="form-control" onchange="toggleAncestorsSection()">
+              <option value="">-- غير موجود بالقائمة / لا أعرف --</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="manualAncestorsSection" style="margin-top:12px">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>اسم الأب <span class="req">*</span></label>
+              <input type="text" id="fFatherFirst" maxlength="50" class="form-control" placeholder="مثال: سلامه" required oninput="updateFullNamePreview()">
+            </div>
+            <div class="form-group">
+              <label>اسم الجد الأول <span class="req">*</span></label>
+              <input type="text" id="fGrand1" maxlength="50" class="form-control" placeholder="مثال: حامد" required oninput="updateFullNamePreview()">
+            </div>
+            <div class="form-group">
+              <label>اسم الجد الثاني (اختياري)</label>
+              <input type="text" id="fGrand2" maxlength="50" class="form-control" placeholder="مثال: خليل" oninput="updateFullNamePreview()">
+            </div>
+          </div>
+          <div id="extraAncestorsWrap" style="margin-top:8px; display:flex; flex-direction:column; gap:8px;"></div>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px" onclick="addAncestorField()">+ إضافة جد أعلى</button>
+        </div>
+
+        <div style="margin-top:8px;">
+          <span id="fullNamePreview" style="font-size:13px; color:var(--primary); font-weight:700;"></span>
+        </div>
+
+        <div class="form-grid" style="margin-top:12px">
+          <div class="form-group">
+            <label>النوع <span class="req">*</span></label>
+            <select id="fGender" class="form-control" required onchange="toggleMaritalFields()">
+              <option value="ذكر">ذكر</option>
+              <option value="أنثى">أنثى</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الحالة <span class="req">*</span></label>
+            <select id="fStatus" class="form-control" required>
+              <option value="على قيد الحياة">على قيد الحياة</option>
+              <option value="متوفى">متوفى (رحمه الله)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>اسم الأم (اختياري للخصوصية)</label>
+            <div style="display:flex; gap:12px; margin-bottom:6px; font-size:13px; flex-wrap:wrap;">
+              <label style="font-weight:600; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="radio" name="motherChoice" value="show" checked onchange="toggleMotherInput()"> كتابة الاسم
+              </label>
+              <label style="font-weight:600; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="radio" name="motherChoice" value="hide" onchange="toggleMotherInput()"> أفضل عدم الذكر
+              </label>
+            </div>
+            <input type="text" id="fMotherName" maxlength="100" class="form-control" placeholder="اسم الأم بالكامل (اختياري)">
+          </div>
+        </div>
+
+        <div class="form-section-title">ثالثاً: الحالة الاجتماعية والأسرة</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>الحالة الاجتماعية</label>
+            <select id="fMaritalStatus" class="form-control" onchange="toggleMaritalFields()">
+              <option value="أعزب / آنسة">أعزب / آنسة</option>
+              <option value="متزوج">متزوج</option>
+              <option value="منفصل / مطلق">منفصل / مطلق</option>
+              <option value="أرمل">أرمل</option>
+            </select>
+          </div>
+          <div class="form-group" id="spouseNameGroup" style="display:none;">
+            <label id="spouseNameLabel">اسم الزوج / الزوجة</label>
+            <input type="text" id="fSpouseName" maxlength="100" class="form-control" placeholder="الاسم بالكامل (اختياري)">
+          </div>
+          <div class="form-group" id="childrenCountGroup" style="display:none;">
+            <label>عدد الأولاد</label>
+            <input type="number" id="fChildrenCount" class="form-control" min="0" max="15" value="0" oninput="renderDynamicChildrenInputs()">
+          </div>
+        </div>
+        <div id="dynamicChildrenWrap" class="marital-box" style="display:none;">
+          <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:6px;">أسماء وبيانات الأولاد (تُضاف تلقائياً للطلب):</div>
+          <div id="dynamicChildrenRows"></div>
+        </div>
+
+        <div class="form-section-title">رابعاً: البيانات الاختيارية</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>الرقم القومي (14 رقم — للأدمن فقط لمنع التكرار)</label>
+            <input type="text" id="fNationalId" class="form-control" maxlength="14" inputmode="numeric" placeholder="اختياري — مخفي عن العامة">
+          </div>
+          <div class="form-group">
+            <label>تاريخ الميلاد</label>
+            <input type="date" id="fDob" class="form-control">
+          </div>
+          <div class="form-group">
+            <label>المؤهل الدراسي</label>
+            <input type="text" id="fEdu" maxlength="100" class="form-control" placeholder="مثال: بكالوريوس هندسة">
+          </div>
+          <div class="form-group">
+            <label>الوظيفة / جهة العمل</label>
+            <input type="text" id="fJob" maxlength="100" class="form-control" placeholder="مثال: مهندس اتصالات">
+          </div>
+          <div class="form-group">
+            <label>رقم الموبايل</label>
+            <input type="tel" id="fPhone" maxlength="20" class="form-control" placeholder="01xxxxxxxxx">
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="fEmail" maxlength="100" class="form-control" placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label>محل الإقامة الحالي</label>
+            <input type="text" id="fCity" maxlength="80" class="form-control" placeholder="المدينة / المحافظة">
+          </div>
+        </div>
+
+        <div class="form-section-title" style="display:flex; justify-content:space-between; align-items:center;">
+          <span>خامساً: إضافة إخوة أو أقارب آخرين (اختياري)</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="addRelativeRow()">+ إضافة قريب</button>
+        </div>
+        <div id="relativesContainer"></div>
+
+        <div class="form-section-title">سادساً: بيانات مُدخل البيانات (للمراجعة والتوثيق)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>اسمك (الشخص الذي أدخل البيانات) <span class="req">*</span></label>
+            <input type="text" id="fSubmittedBy" maxlength="100" class="form-control" placeholder="مثال: محمد سلامه" required>
+          </div>
+          <div class="form-group">
+            <label>رقم موبايلك للتواصل عند المراجعة <span class="req">*</span></label>
+            <input type="tel" id="fSubmitterPhone" maxlength="20" class="form-control" placeholder="01xxxxxxxxx" required>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; text-align:left">
+          <button type="submit" id="submitFormBtn" class="btn btn-primary">إرسال البيانات لمراجعة الأدمن ✓</button>
+        </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. Admin Dashboard View -->
+  <section id="view-admin" class="view">
+    <div id="adminContent">
+      <div class="kpi-grid" id="adminKPIs"></div>
+
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h3 style="margin:0; font-size:15px" id="adminRoleHeader">لوحة الأدمن</h3>
+          <div id="superPrivacyWrap">
+            <label style="display:inline-flex; align-items:center; gap:8px; margin-top:6px; font-size:13px; cursor:pointer">
+              <input type="checkbox" id="privacyToggle" onchange="togglePrivacy()">
+              إخفاء أرقام الموبايلات والإيميلات في العرض العام للشجرة
+            </label>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm super-only" onclick="exportToCSV()">📥 Excel (CSV)</button>
+          <button class="btn btn-outline btn-sm super-only" onclick="backupJSON()">💾 نسخة احتياطية</button>
+          <button class="btn btn-outline btn-sm super-only" onclick="document.getElementById('importDataInput').click()">📤 استيراد (Import)</button>
+          <input type="file" id="importDataInput" accept=".json,.csv" style="display:none" onchange="handleImportData(event)">
+          <button class="btn btn-outline btn-sm" onclick="printLineagePDF()">🖨️ طباعة / PDF</button>
+          <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">خروج</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--warning)">⏳ طلبات بانتظار المراجعة والربط</h3>
+        <div class="table-wrap" id="pendingTableWrap"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary)">📋 قاعدة البيانات المعتمدة</h3>
+        <div class="table-wrap" id="approvedTableWrap"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary)">📝 سجل الأحداث (Audit Log)</h3>
+        <div class="table-wrap" id="auditLogWrap"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="margin:0; color:var(--primary)" id="mName">بطاقة العضو</h3>
+      <button class="close-btn" onclick="closeModal('profileModal')">&times;</button>
+    </div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal-backdrop" id="adminLoginModal">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-header">
+      <h3 style="margin:0; color:var(--primary)">دخول مسؤول النظام (الأدمن)</h3>
+      <button class="close-btn" onclick="closeModal('adminLoginModal')">&times;</button>
+    </div>
+    <p style="font-size:12px; color:var(--muted); line-height:1.7">
+      أدخل كلمة المرور الخاصة بالأدمن الرئيسي أو مشرف الفرع.
+    </p>
+    <input type="password" id="adminPassInput" maxlength="100" class="form-control" placeholder="أدخل كلمة السر" onkeydown="if(event.key==='Enter') verifyAdmin()">
+    <div style="margin-top:12px; text-align:left">
+      <button class="btn btn-primary" onclick="verifyAdmin()">دخول</button>
+    </div>
+  </div>
+</div>
+
+<!-- Approve & Link Modal -->
+<div class="modal-backdrop" id="approveModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="margin:0; color:var(--primary)">مراجعة واعتماد وربط الطلب</h3>
+      <button class="close-btn" onclick="closeModal('approveModal')">&times;</button>
+    </div>
+    <div id="approveFormBody"></div>
+  </div>
+</div>
+
+
+
+
+<!-- Edit Member Modal -->
+<div class="modal-backdrop" id="editMemberModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="margin:0; color:var(--primary)">✏️ تعديل بيانات عضو معتمد</h3>
+      <button class="close-btn" onclick="closeModal('editMemberModal')">&times;</button>
+    </div>
+    <div id="editMemberBody"></div>
+  </div>
+</div>
+
+<!-- Report Issue Modal -->
+<div class="modal-backdrop" id="reportModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="margin:0; color:var(--primary)">⚡ إبلاغ عن خطأ أو طلب تعديل</h3>
+      <button class="close-btn" onclick="closeModal('reportModal')">&times;</button>
+    </div>
+    <form onsubmit="submitIssueReport(event)">
+      <div class="form-group" style="margin-bottom:10px">
+        <label>اسمك <span class="req">*</span></label>
+        <input type="text" id="repName" class="form-control" maxlength="100" required placeholder="مثال: محمد سلامه">
+      </div>
+      <div class="form-group" style="margin-bottom:10px">
+        <label>رقم الموبايل أو البريد للتواصل <span class="req">*</span></label>
+        <input type="text" id="repContact" class="form-control" maxlength="100" required placeholder="01xxxxxxxxx">
+      </div>
+      <div class="form-group" style="margin-bottom:10px">
+        <label>نوع الطلب</label>
+        <select id="repType" class="form-control">
+          <option value="تعديل بيانات">تعديل بيانات / تصحيح اسم</option>
+          <option value="تغيير حالة">تغيير حالة (حياة / وفاة)</option>
+          <option value="طلب حذف">طلب حذف بيانات</option>
+          <option value="خطأ فني">إبلاغ عن خطأ فني بالموقع</option>
+          <option value="استفسار">استفسار عام</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:12px">
+        <label>التفاصيل <span class="req">*</span></label>
+        <textarea id="repMessage" class="form-control" rows="3" maxlength="500" required placeholder="اكتب تفاصيل التعديل أو الخطأ بوضوح..."></textarea>
+      </div>
+      <div style="text-align:left">
+        <button type="submit" id="repSubmitBtn" class="btn btn-primary">إرسال البلاغ ✓</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer style="max-width:1100px; margin:24px auto 0; padding:16px 12px; text-align:center; border-top:1px solid var(--border); color:var(--muted); font-size:calc(12.5px * var(--scale)); line-height:1.8;">
+  <div dir="ltr">By <strong style="color:var(--primary)">Eng. Mohamed Salama</strong> © 2026</div>
+  <div style="display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px;">
+    <a href="https://wa.me/Engineermsalama" target="_blank" rel="noopener noreferrer" dir="ltr" style="color:#fff; background:var(--whatsapp); text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:5px; padding:4px 14px; border-radius:99px;">
+      💬 WhatsApp
+    </a>
+    <button type="button" onclick="openReportModal()" style="color:var(--primary); background:var(--card); border:1px solid var(--border); cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:5px; padding:4px 12px; border-radius:99px; font-size:calc(12px * var(--scale));">
+      ⚡ إبلاغ عن خطأ / تعديل
+    </button>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+  // ====== ربط سحابي مؤمَّن مع Google Apps Script (Zero Trust) ======
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwGbbRzSfEJJQs6wHx9zBFH5XB4ZuxoNWa-yDv-DMNVzzW1NTT4AFoUXvjRx2BXdlEG/exec';
+  let adminToken = '';
+  let adminLoginAt = 0;
+  setInterval(() => {
+    if (isAdmin && adminLoginAt && (Date.now() - adminLoginAt > 60 * 60 * 1000)) {
+      logoutAdmin();
+      showToast('انتهت جلسة الأدمن تلقائياً للأمان.');
+    }
+  }, 60000);
+
+
+
+  function isCloudEnabled() {
+    return Boolean(API_URL && !API_URL.includes('https://script.google.com/macros/s/AKfycbwGbbRzSfEJJQs6wHx9zBFH5XB4ZuxoNWa-yDv-DMNVzzW1NTT4AFoUXvjRx2BXdlEG/exec') && !API_URL.includes('YOUR_DEPLOY_ID'));
+  }
+
+  async function apiPost(payload) {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  async function loadFromCloud() {
+    if (!isCloudEnabled()) return;
+    try {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      if (data.ok && Array.isArray(data.members) && data.members.length > 0) {
+        members = data.members;
+        if (typeof data.hideContacts === 'boolean') hideContacts = data.hideContacts;
+        saveState();
+        initUI();
+        if (typeof data.pendingCount === 'number' && isAdmin) {
+          const b = document.getElementById('pendingBadge');
+          b.textContent = data.pendingCount;
+          b.style.display = data.pendingCount > 0 ? 'inline-block' : 'none';
+        }
+        showToast('تم تحديث البيانات من السحابة ✓');
+      }
+    } catch (e) {
+      console.warn('Cloud load failed, using local data', e);
+    }
+  }
+
+  async function sendPendingToCloud(record) {
+    if (!isCloudEnabled()) return { ok: true, local: true };
+    try {
+      return await apiPost({ action: 'add_pending', data: record });
+    } catch (e) {
+      console.warn('Cloud send failed', e);
+      return { ok: false, error: 'تعذر الاتصال بالسيرفر' };
+    }
+  }
+
+  async function loadAdminDataFromCloud() {
+    if (!isCloudEnabled() || !adminToken) return;
+    try {
+      const data = await apiPost({ action: 'get_admin_data', token: adminToken });
+      if (data.ok) {
+        members = data.members || members;
+        pending = data.pending || [];
+        if (Array.isArray(data.logs)) { adminLogs = data.logs; safeSet('khalil_logs_v1', adminLogs); }
+        if (typeof data.hideContacts === 'boolean') hideContacts = data.hideContacts;
+        saveState();
+        renderAdmin();
+      } else {
+        showToast(data.error || 'انتهت جلسة الأدمن');
+        logoutAdmin();
+      }
+    } catch (e) {
+      console.warn('Admin cloud fetch failed', e);
+    }
+  }
+  // ===============================================================
+
+
+  const FIXED_LINEAGE_PREAMBLE = "من ذرية الشريف علي الدين خليل بن محي الدين بن صالح الصغير بن صالح الكبير بن سليمان بن عمر بن عبد السميع بن أحمد بن عبد الله بن صالح البلاسي الكبير بن محمد بن علي بن حسن بن أحمد المتصل نسبه بالإمام موسى الكاظم بن الإمام جعفر الصادق بن الإمام محمد الباقر بن الإمام علي زين العابدين بن الإمام الحسين بن الإمام علي بن أبي طالب كرم الله وجهه والسيدة فاطمة الزهراء بنت سيدنا محمد رسول الله صلى الله عليه وسلم.";
+
+  const BRANCHES = [
+    { id: 'سلامه', color: '#0f766e' },
+    { id: 'عبده', color: '#1d4ed8' },
+    { id: 'البدري', color: '#b45309' },
+    { id: 'الشربيني', color: '#be123c' },
+    { id: 'خليل', color: '#6d28d9' }
+  ];
+
+  const DEFAULT_MEMBERS = [
+  {
+    "id": "ROOT",
+    "fullName": "علي الدين خليل",
+    "branch": "الكل",
+    "parentId": null,
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 0,
+    "job": "الجد الأكبر (الشريف علي الدين خليل)",
+    "fatherName": "محي الدين بن صالح الصغير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G1-1",
+    "fullName": "محمد علي الدين خليل",
+    "branch": "خليل",
+    "parentId": "ROOT",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 1,
+    "job": "",
+    "fatherName": "علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G1-2",
+    "fullName": "أحمد علي الدين خليل",
+    "branch": "خليل",
+    "parentId": "ROOT",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 1,
+    "job": "",
+    "fatherName": "علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G1-3",
+    "fullName": "إبراهيم علي الدين خليل",
+    "branch": "خليل",
+    "parentId": "ROOT",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 1,
+    "job": "",
+    "fatherName": "علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G1-4",
+    "fullName": "حسين علي الدين خليل",
+    "branch": "خليل",
+    "parentId": "ROOT",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 1,
+    "job": "",
+    "fatherName": "علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G2-M1",
+    "fullName": "علي ربيع الكبير",
+    "branch": "خليل",
+    "parentId": "G1-1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 2,
+    "job": "",
+    "fatherName": "محمد علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G2-M2",
+    "fullName": "محمد ريه",
+    "branch": "خليل",
+    "parentId": "G1-1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 2,
+    "job": "",
+    "fatherName": "محمد علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-M1",
+    "fullName": "علي ربيع الأوسط",
+    "branch": "خليل",
+    "parentId": "G2-M1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "علي ربيع الكبير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-M2",
+    "fullName": "مصطفى علي ربيع الكبير",
+    "branch": "خليل",
+    "parentId": "G2-M1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "علي ربيع الكبير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-M1",
+    "fullName": "علي ربيع",
+    "branch": "خليل",
+    "parentId": "G3-M1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "علي ربيع الأوسط",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-M2",
+    "fullName": "أحمد مصطفى علي ربيع",
+    "branch": "خليل",
+    "parentId": "G3-M2",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "مصطفى علي ربيع الكبير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-M3",
+    "fullName": "مصطفى بن مصطفى علي ربيع",
+    "branch": "خليل",
+    "parentId": "G3-M2",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "مصطفى علي ربيع الكبير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-M3",
+    "fullName": "أحمد محمد ريه",
+    "branch": "خليل",
+    "parentId": "G2-M2",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "محمد ريه",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-M4",
+    "fullName": "السعيد ريه",
+    "branch": "خليل",
+    "parentId": "G3-M3",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "أحمد محمد ريه",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G5-M1",
+    "fullName": "أحمد السعيد ريه",
+    "branch": "خليل",
+    "parentId": "G4-M4",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 5,
+    "job": "",
+    "fatherName": "السعيد ريه",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G2-A1",
+    "fullName": "محمد الحلو",
+    "branch": "خليل",
+    "parentId": "G1-2",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 2,
+    "job": "",
+    "fatherName": "أحمد علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-A1",
+    "fullName": "الرفاعي محمد الحلو",
+    "branch": "خليل",
+    "parentId": "G2-A1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "محمد الحلو",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G2-I1",
+    "fullName": "محمد إبراهيم علي الدين خليل",
+    "branch": "خليل",
+    "parentId": "G1-3",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 2,
+    "job": "",
+    "fatherName": "إبراهيم علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G2-I2",
+    "fullName": "أحمد خليل",
+    "branch": "خليل",
+    "parentId": "G1-3",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 2,
+    "job": "",
+    "fatherName": "إبراهيم علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-I1",
+    "fullName": "علي الكبير",
+    "branch": "خليل",
+    "parentId": "G2-I1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "محمد إبراهيم",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-I2",
+    "fullName": "مصطفى محمد إبراهيم",
+    "branch": "خليل",
+    "parentId": "G2-I1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "محمد إبراهيم",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-I1",
+    "fullName": "إبراهيم علي الكبير",
+    "branch": "خليل",
+    "parentId": "G3-I1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "علي الكبير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-I2",
+    "fullName": "محمد علي الكبير",
+    "branch": "خليل",
+    "parentId": "G3-I1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "علي الكبير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-I3",
+    "fullName": "علي الصغير",
+    "branch": "خليل",
+    "parentId": "G3-I1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "علي الكبير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-I4",
+    "fullName": "حسين مصطفى محمد إبراهيم",
+    "branch": "خليل",
+    "parentId": "G3-I2",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "مصطفى محمد إبراهيم",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-I3",
+    "fullName": "أحمد خليل الصغير",
+    "branch": "خليل",
+    "parentId": "G2-I2",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "أحمد خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-I5",
+    "fullName": "عبد الرحمن خليل",
+    "branch": "خليل",
+    "parentId": "G3-I3",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "جامع الفروع الخمسة",
+    "fatherName": "أحمد خليل الصغير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "B-1",
+    "fullName": "سلامه عبد الرحمن خليل",
+    "branch": "سلامه",
+    "parentId": "G4-I5",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 5,
+    "job": "",
+    "fatherName": "عبد الرحمن خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "B-2",
+    "fullName": "عبده عبد الرحمن خليل",
+    "branch": "عبده",
+    "parentId": "G4-I5",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 5,
+    "job": "",
+    "fatherName": "عبد الرحمن خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "B-3",
+    "fullName": "علي البدري عبد الرحمن خليل",
+    "branch": "البدري",
+    "parentId": "G4-I5",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 5,
+    "job": "",
+    "fatherName": "عبد الرحمن خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "B-4",
+    "fullName": "أحمد خليل عبد الرحمن خليل",
+    "branch": "خليل",
+    "parentId": "G4-I5",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 5,
+    "job": "",
+    "fatherName": "عبد الرحمن خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "B-5",
+    "fullName": "إبراهيم الشربيني عبد الرحمن خليل",
+    "branch": "الشربيني",
+    "parentId": "G4-I5",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 5,
+    "job": "",
+    "fatherName": "عبد الرحمن خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "M-101",
+    "fullName": "حامد سلامه عبد الرحمن خليل",
+    "branch": "سلامه",
+    "parentId": "B-1",
+    "gender": "ذكر",
+    "status": "على قيد الحياة",
+    "generation": 6,
+    "job": "",
+    "fatherName": "سلامه عبد الرحمن خليل",
+    "motherName": "",
+    "dob": "1955-01-01",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "ميت غمر",
+    "submittedBy": "الأدمن",
+    "submitterPhone": ""
+  },
+  {
+    "id": "M-102",
+    "fullName": "محمد سلامه حامد سلامه خليل",
+    "branch": "سلامه",
+    "parentId": "M-101",
+    "gender": "ذكر",
+    "status": "على قيد الحياة",
+    "generation": 7,
+    "job": "مهندس اتصالات",
+    "fatherName": "حامد سلامه خليل",
+    "motherName": "",
+    "dob": "1989-08-05",
+    "edu": "بكالوريوس هندسة",
+    "phone": "",
+    "email": "",
+    "city": "ميت غمر",
+    "submittedBy": "الأدمن",
+    "submitterPhone": ""
+  },
+  {
+    "id": "M-103",
+    "fullName": "فيروز محمد سلامه حامد سلامه خليل",
+    "branch": "سلامه",
+    "parentId": "M-102",
+    "gender": "أنثى",
+    "status": "على قيد الحياة",
+    "generation": 8,
+    "job": "طالبة",
+    "fatherName": "محمد سلامه حامد سلامه خليل",
+    "motherName": "",
+    "dob": "2021-01-01",
+    "edu": "KG1",
+    "phone": "",
+    "email": "",
+    "city": "ميت غمر",
+    "submittedBy": "الأدمن",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G2-H1",
+    "fullName": "أحمد ليله",
+    "branch": "خليل",
+    "parentId": "G1-4",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 2,
+    "job": "",
+    "fatherName": "حسين علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G2-H2",
+    "fullName": "عبد الفتاح جابر",
+    "branch": "خليل",
+    "parentId": "G1-4",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 2,
+    "job": "",
+    "fatherName": "حسين علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G2-H3",
+    "fullName": "خليل عمارة",
+    "branch": "خليل",
+    "parentId": "G1-4",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 2,
+    "job": "",
+    "fatherName": "حسين علي الدين خليل",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-H1",
+    "fullName": "أحمد بن أحمد ليله",
+    "branch": "خليل",
+    "parentId": "G2-H1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "أحمد ليله",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-H1",
+    "fullName": "إبراهيم أحمد ليله",
+    "branch": "خليل",
+    "parentId": "G3-H1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "أحمد بن أحمد ليله",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G5-H1",
+    "fullName": "حسين إبراهيم أحمد ليله",
+    "branch": "خليل",
+    "parentId": "G4-H1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 5,
+    "job": "",
+    "fatherName": "إبراهيم أحمد ليله",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G5-H2",
+    "fullName": "عبد الفتاح إبراهيم أحمد ليله",
+    "branch": "خليل",
+    "parentId": "G4-H1",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 5,
+    "job": "",
+    "fatherName": "إبراهيم أحمد ليله",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-H2",
+    "fullName": "حسين عبد الفتاح جابر",
+    "branch": "خليل",
+    "parentId": "G2-H2",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "عبد الفتاح جابر",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-H2",
+    "fullName": "أحمد حسين عبد الفتاح جابر",
+    "branch": "خليل",
+    "parentId": "G3-H2",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "حسين عبد الفتاح جابر",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G5-H3",
+    "fullName": "جابر الكبير",
+    "branch": "خليل",
+    "parentId": "G4-H2",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 5,
+    "job": "",
+    "fatherName": "أحمد حسين عبد الفتاح جابر",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G6-H1",
+    "fullName": "جابر الصغير",
+    "branch": "خليل",
+    "parentId": "G5-H3",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 6,
+    "job": "",
+    "fatherName": "جابر الكبير",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G3-H3",
+    "fullName": "حسين خليل عمارة",
+    "branch": "خليل",
+    "parentId": "G2-H3",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 3,
+    "job": "",
+    "fatherName": "خليل عمارة",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  },
+  {
+    "id": "G4-H3",
+    "fullName": "عمارة حسين خليل عمارة",
+    "branch": "خليل",
+    "parentId": "G3-H3",
+    "gender": "ذكر",
+    "status": "متوفى",
+    "generation": 4,
+    "job": "",
+    "fatherName": "حسين خليل عمارة",
+    "motherName": "",
+    "dob": "",
+    "edu": "",
+    "phone": "",
+    "email": "",
+    "city": "",
+    "submittedBy": "سلسال عائلات الخلايلة",
+    "submitterPhone": ""
+  }
+];
+
+  const DEFAULT_PENDING = [
+    {
+      reqId: 'REQ-1',
+      branch: 'عبده',
+      fullName: 'محمود أحمد عبده خليل',
+      gender: 'ذكر',
+      status: 'على قيد الحياة',
+      parentId: 'B-2',
+      fatherName: 'أحمد عبده خليل',
+      motherName: 'غير معلن',
+      dob: '1992-05-14',
+      edu: 'بكالوريوس تجارة',
+      job: 'محاسب',
+      phone: '01112345678',
+      email: 'mahmoud@example.com',
+      city: 'المنصورة',
+      relatives: [{ relation: 'ابن', name: 'يوسف محمود أحمد', gender: 'ذكر', dob: '2020-03-10' }],
+      submittedBy: 'محمود أحمد',
+      submitterPhone: '01112345678',
+      submittedAt: new Date().toLocaleDateString('ar-EG')
+    }
+  ];
+
+  function safeGet(key, fallback) {
+    try {
+      const val = window.localStorage.getItem(key);
+      return val ? JSON.parse(val) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function safeSet(key, val) {
+    try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  let members = safeGet('khalil_members_v9', DEFAULT_MEMBERS);
+  let pending = safeGet('khalil_pending_v9', DEFAULT_PENDING);
+  let hideContacts = safeGet('khalil_privacy_v8', true);
+  let fontScale = safeGet('khalil_scale_v8', 1);
+  let darkMode = safeGet('khalil_dark_v1', false);
+  let adminLogs = safeGet('khalil_logs_v1', []);
+  const ADMIN_SALT = 'khalil_tree_2026_';
+  const ADMIN_ACCOUNTS_HASH = {
+    'b923405cfb6a41b7c5914aca0051fcefa2ce128e6948bd91648d2adea8c6445a': { role: 'super', branch: 'الكل', name: 'الأدمن الرئيسي', label: 'الأدمن الرئيسي (صلاحيات كاملة)' },
+    '8edd51c8ed7d65f2a301221f3ddbdbc160e213bba4120e46a9c6ff857e7a0748': { role: 'branch', branch: 'سلامه', name: 'مشرف فرع سلامه', label: 'مشرف فرع سلامه' },
+    '870a2adcdb912a60ef739e8b7d8d079e223fc18ddd4b35f1c94eb7c709421d6c': { role: 'branch', branch: 'عبده', name: 'مشرف فرع عبده', label: 'مشرف فرع عبده' },
+    '3c12345996f36172f2ad05fabd8c6f0eff21f897d34d15ca5c9e314e05ff11ed': { role: 'branch', branch: 'البدري', name: 'مشرف فرع البدري', label: 'مشرف فرع البدري' },
+    'b5e139a903db33e2426b6b9ece403285c9c7c46818201e25d7bcbef5c66441e7': { role: 'branch', branch: 'الشربيني', name: 'مشرف فرع الشربيني', label: 'مشرف فرع الشربيني' },
+    '0c8426ce489ad3ed55f2c6d515a5a9cc204fdf189f87bdc26c77db0ced882d2c': { role: 'branch', branch: 'خليل', name: 'مشرف فرع خليل', label: 'مشرف فرع خليل' }
+  };
+  let isAdmin = false;
+  let adminRole = null; // 'super' | 'branch'
+  let adminBranch = null; // 'الكل' | branch id
+  let adminName = null;
+  let displayMode = 'drill';
+  let currentDrillParentId = 'ROOT';
+  let expandedNodes = new Set(['ROOT', 'B-1']);
+  let highlightedPath = new Set();
+
+  document.documentElement.style.setProperty('--scale', fontScale);
+
+  function changeFontScale(delta) {
+    fontScale = Math.min(1.4, Math.max(0.65, Math.round((fontScale + delta) * 10) / 10));
+    document.documentElement.style.setProperty('--scale', fontScale);
+    safeSet('khalil_scale_v8', fontScale);
+  }
+
+  function saveState() {
+    safeSet('khalil_members_v9', members);
+    safeSet('khalil_pending_v9', pending);
+    safeSet('khalil_privacy_v8', hideContacts);
+    rebuildIndexes();
+    updatePendingBadge();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 3000);
+  }
+
+  function normalizeAr(str) {
+    return (str || '')
+      .toLowerCase()
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/[ًٌٍَُِّْ]/g, '')
+      .trim();
+  }
+
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeId(str) {
+    return String(str ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
+  }
+
+  function sanitizeCSVCell(v) {
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  async function sha256Hex(str) {
+    const buf = new TextEncoder().encode(str);
+    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+    return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function getBranchColor(branchId) {
+    const b = BRANCHES.find(x => x.id === branchId);
+    return b ? b.color : '#0f4c5c';
+  }
+
+  function getFirstName(m) {
+    return (m.fullName || '').trim().split(' ')[0] || '';
+  }
+
+
+  // ====== O(1) Indexing for High Performance (NVIDIA Scale Guard) ======
+  let membersById = new Map();
+  let childrenByParentId = new Map();
+  function rebuildIndexes() {
+    membersById = new Map();
+    childrenByParentId = new Map();
+    for (const m of members) {
+      membersById.set(m.id, m);
+      const pid = m.parentId || '__NONE__';
+      if (!childrenByParentId.has(pid)) childrenByParentId.set(pid, []);
+      childrenByParentId.get(pid).push(m);
+    }
+  }
+  function getChildren(parentId) {
+    return childrenByParentId.get(parentId || '__NONE__') || [];
+  }
+
+  function getAncestorsPath(id) {
+    const path = [];
+    let current = membersById.get(id);
+    const guard = new Set();
+    while (current && !guard.has(current.id)) {
+      guard.add(current.id);
+      path.push(current);
+      if (!current.parentId) break;
+      current = membersById.get(current.parentId);
+    }
+    return path;
+  }
+
+  function switchView(name) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    const order = ['submit', 'tree', 'relation', 'fullname', 'stats', 'admin'];
+    const idx = order.indexOf(name);
+    if (idx >= 0) document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+    if (name === 'tree') renderTree();
+    if (name === 'relation') populateRelationSelects();
+    if (name === 'fullname') populateFullNameSelect();
+    if (name === 'stats') renderStats();
+    if (name === 'admin') renderAdmin();
+  }
+
+  function setDisplayMode(mode) {
+    displayMode = mode;
+    document.getElementById('modeDrillBtn').classList.toggle('active-mode', mode === 'drill');
+    document.getElementById('modeListBtn').classList.toggle('active-mode', mode === 'list');
+    renderTree();
+  }
+
+  function openAdminTab() {
+    if (isAdmin) switchView('admin');
+    else document.getElementById('adminLoginModal').classList.add('open');
+  }
+
+  let adminFailCount = safeGet('khalil_admin_fails', 0);
+  let adminLockUntil = safeGet('khalil_admin_lock', 0);
+  async function verifyAdmin() {
+    const now = Date.now();
+    if (now < adminLockUntil) {
+      alert('تم قفل الدخول مؤقتاً بسبب محاولات خاطئة متكررة. حاول بعد دقيقة.');
+      return;
+    }
+    const pass = document.getElementById('adminPassInput').value.trim();
+    if (!pass) { alert('أدخل كلمة المرور.'); return; }
+    if (isCloudEnabled()) {
+      try {
+        const res = await apiPost({ action: 'login', password: pass });
+        if (res.ok && res.token && res.account) {
+          adminFailCount = 0;
+          adminLockUntil = 0;
+          safeSet('khalil_admin_fails', 0);
+          safeSet('khalil_admin_lock', 0);
+          adminToken = res.token;
+          isAdmin = true;
+          adminLoginAt = Date.now();
+          adminRole = res.account.role;
+          adminBranch = res.account.branch;
+          adminName = res.account.name;
+          closeModal('adminLoginModal');
+          document.getElementById('adminPassInput').value = '';
+          switchView('admin');
+          showToast('تم الدخول بصلاحية: ' + res.account.label);
+          await loadAdminDataFromCloud();
+        } else {
+          alert(res.error || 'كلمة السر غير صحيحة.');
+        }
+      } catch (err) {
+        alert('تعذر الاتصال بسيرفر التحقق. تأكد من رابط API_URL.');
+      }
+      return;
+    }
+
+    // وضع التشغيل المحلي فقط (Offline Demo) قبل ربط API_URL
+    const digest = await sha256Hex(ADMIN_SALT + pass);
+    const acc = ADMIN_ACCOUNTS_HASH[digest];
+    if (acc) {
+      adminFailCount = 0;
+      adminLockUntil = 0;
+      safeSet('khalil_admin_fails', 0);
+      safeSet('khalil_admin_lock', 0);
+      isAdmin = true;
+      adminRole = acc.role;
+      adminBranch = acc.branch;
+      adminName = acc.name;
+      closeModal('adminLoginModal');
+      document.getElementById('adminPassInput').value = '';
+      switchView('admin');
+      showToast('تم الدخول بصلاحية: ' + acc.label + ' (وضع محلي)');
+    } else {
+      adminFailCount++;
+      if (adminFailCount >= 3) {
+        adminLockUntil = Date.now() + 60000;
+        adminFailCount = 0;
+        safeSet('khalil_admin_lock', adminLockUntil);
+        safeSet('khalil_admin_fails', 0);
+        alert('تم قفل الدخول لمدة دقيقة بعد 3 محاولات خاطئة.');
+      } else {
+        safeSet('khalil_admin_fails', adminFailCount);
+        alert('كلمة السر غير صحيحة.');
+      }
+    }
+  }
+
+  function logoutAdmin() {
+    if (isCloudEnabled() && adminToken) {
+      apiPost({ action: 'logout', token: adminToken }).catch(() => {});
+    }
+    adminToken = '';
+    isAdmin = false;
+    adminRole = null;
+    adminBranch = null;
+    adminName = null;
+    switchView('tree');
+    showToast('تم تسجيل خروج الأدمن');
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function updatePendingBadge() {
+    const b = document.getElementById('pendingBadge');
+    b.textContent = pending.length;
+    b.style.display = (isAdmin && pending.length > 0) ? 'inline-block' : 'none';
+  }
+
+  function initUI() {
+    const fBranch = document.getElementById('fBranch');
+    fBranch.innerHTML = `<option value="">-- اختر --</option>`;
+    BRANCHES.forEach(b => {
+      const opt = document.createElement('option');
+      opt.value = b.id; opt.textContent = b.id;
+      fBranch.appendChild(opt);
+    });
+    rebuildIndexes();
+    document.getElementById('privacyToggle').checked = hideContacts;
+    updatePendingBadge();
+    renderTree();
+  }
+
+  function drillInto(id) {
+    currentDrillParentId = id;
+    renderTree();
+  }
+
+  function toggleListNode(id, e) {
+    e.stopPropagation();
+    if (expandedNodes.has(id)) expandedNodes.delete(id);
+    else expandedNodes.add(id);
+    renderTree();
+  }
+
+  function focusMemberPath(id) {
+    const path = getAncestorsPath(id);
+    highlightedPath = new Set(path.map(p => p.id));
+    expandedNodes = new Set(path.map(p => p.id));
+    if (path.length > 1) currentDrillParentId = path[1].id;
+    document.getElementById('treeSearch').value = '';
+    closeModal('profileModal');
+    switchView('tree');
+    showToast('تم تحديد مسارك في الشجرة ✓');
+  }
+
+  function clearHighlight() {
+    highlightedPath = new Set();
+    renderTree();
+  }
+
+  function renderTree() {
+    const rawQuery = document.getElementById('treeSearch').value;
+    const query = normalizeAr(rawQuery);
+    const container = document.getElementById('treeContainer');
+
+    if (query) {
+      const matches = members.filter(m => m.id !== 'ROOT' && (
+        normalizeAr(m.fullName).includes(query) ||
+        normalizeAr(m.job).includes(query) ||
+        normalizeAr(m.fatherName).includes(query) ||
+        normalizeAr(m.city).includes(query)
+      ));
+      if (!matches.length) {
+        container.innerHTML = `<p style="text-align:center; color:var(--muted); padding:20px">لا توجد نتائج مطابقة للبحث "${escapeHtml(rawQuery)}"</p>`;
+        return;
+      }
+      container.innerHTML = `<div style="font-size:13px; color:var(--muted); margin-bottom:10px; font-weight:700">نتائج البحث (${matches.length}) — اضغط على أي اسم لفتح البطاقة:</div>` +
+        matches.map(m => {
+          const color = getBranchColor(m.branch);
+          const path = getAncestorsPath(m.id);
+          const stepsHtml = path.map((p, idx) => {
+            let role = idx === 0 ? `جيل ${p.generation}` : (idx === 1 ? 'الأب' : (p.id === 'ROOT' ? 'الجد الأكبر' : ''));
+            return `<div class="v-step ${idx === 0 ? 'self' : ''}" onclick="event.stopPropagation(); openProfile('${safeId(p.id)}')">
+              <span>${idx === 0 ? '' : '<strong class="bold-arrow">↵</strong> '}${escapeHtml(getFirstName(p))}</span>
+              ${role ? `<span class="role">${escapeHtml(role)}</span>` : ''}
+            </div>`;
+          }).join('');
+          return `<div class="v-result-card" style="border-right-color:${color}" onclick="openProfile('${safeId(m.id)}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span class="b-tag" style="background:${color}">${escapeHtml(m.branch)}</span>
+              ${m.job ? `<span style="font-size:12px; color:var(--muted)">${escapeHtml(m.job)}</span>` : ''}
+            </div>
+            <div class="v-lineage">${stepsHtml}</div>
+          </div>`;
+        }).join('');
+      return;
+    }
+
+    let html = '';
+    if (highlightedPath.size > 0) {
+      html += `<div style="margin-bottom:10px; text-align:left"><button class="btn btn-sm" style="background:#fef08a; color:#0f172a" onclick="clearHighlight()">إلغاء تحديد المسار ✕</button></div>`;
+    }
+
+    if (displayMode === 'drill') {
+      const currentParent = members.find(m => m.id === currentDrillParentId) || members[0];
+      const crumbPath = getAncestorsPath(currentParent.id).reverse();
+      html += `<div class="breadcrumb-bar">` +
+        crumbPath.map((p, idx) => `
+          <span class="crumb ${idx === crumbPath.length - 1 ? 'current' : ''}" onclick="drillInto('${safeId(p.id)}')">${escapeHtml(getFirstName(p))}</span>
+          ${idx < crumbPath.length - 1 ? '<span class="crumb-sep">←</span>' : ''}
+        `).join('') +
+      `</div>`;
+
+      const children = getChildren(currentParent.id);
+      if (!children.length) {
+        html += `<div style="text-align:center; padding:24px; color:var(--muted)">
+          <p style="margin:0 0 10px">لا يوجد أبناء مسجلون حالياً تحت <b>${escapeHtml(currentParent.fullName)}</b></p>
+          <button class="btn btn-outline btn-sm" onclick="openProfile('${safeId(currentParent.id)}')">عرض بطاقة ${escapeHtml(getFirstName(currentParent))}</button>
+        </div>`;
+      } else {
+        html += `<div class="drill-grid">` + children.map(ch => {
+          const color = getBranchColor(ch.branch);
+          const grandCount = getChildren(ch.id).length;
+          const isHigh = highlightedPath.has(ch.id);
+          return `<div class="drill-card ${isHigh ? 'highlighted' : ''}" style="border-top-color:${color}" onclick="${grandCount > 0 ? `drillInto('${safeId(ch.id)}')` : `openProfile('${safeId(ch.id)}')`}">
+            <div class="mini-avatar" style="color:${color}">${escapeHtml(getFirstName(ch)[0] || '؟')}</div>
+            <h4>${escapeHtml(getFirstName(ch))}</h4>
+            <div class="drill-meta">
+              <span class="gen-badge">جيل ${ch.generation}</span>
+              ${ch.status === 'متوفى' ? '<span class="deceased-badge">رحمه الله</span>' : ''}
+              ${ch.lineageType === 'أم' ? '<span class="maternal-badge">من ناحية الأم</span>' : ''}
+            </div>
+            <div style="font-size:11px; color:var(--primary); font-weight:700; margin-top:2px">
+              ${grandCount > 0 ? `(${grandCount} أبناء) ◂` : `<span onclick="event.stopPropagation(); openProfile('${safeId(ch.id)}')">عرض البطاقة</span>`}
+            </div>
+          </div>`;
+        }).join('') + `</div>`;
+      }
+
+      if (currentParent.id !== 'ROOT') {
+        html += `<div style="margin-top:12px; display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm" onclick="drillInto('${safeId(currentParent.parentId || 'ROOT')}')">→ رجوع</button>
+          <button class="btn btn-primary btn-sm" onclick="openProfile('${safeId(currentParent.id)}')">تفاصيل ${escapeHtml(getFirstName(currentParent))}</button>
+        </div>`;
+      }
+      container.innerHTML = html;
+    } else {
+      const branchRoots = members.filter(m => m.parentId === 'ROOT');
+      html += branchRoots.map(br => renderCompactSubtree(br, 0)).join('');
+      container.innerHTML = html;
+    }
+  }
+
+  function renderCompactSubtree(node, depth) {
+    const children = getChildren(node.id);
+    const isExpanded = expandedNodes.has(node.id);
+    const color = getBranchColor(node.branch);
+    const isHigh = highlightedPath.has(node.id);
+    let html = `<div class="compact-row ${isHigh ? 'highlighted' : ''}" style="margin-right:${depth * 16}px; border-right-color:${color}" onclick="openProfile('${safeId(node.id)}')">
+      <div class="compact-info">
+        <span class="compact-name">${escapeHtml(getFirstName(node))}</span>
+        <span class="gen-badge">جيل ${node.generation}</span>
+        ${node.status === 'متوفى' ? '<span class="deceased-badge">رحمه الله</span>' : ''}
+        ${node.lineageType === 'أم' ? '<span class="maternal-badge">من ناحية الأم</span>' : ''}
+        ${node.job ? `<span style="font-size:11px; color:var(--muted)">• ${escapeHtml(node.job)}</span>` : ''}
+      </div>
+      ${children.length > 0 ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px" onclick="toggleListNode('${safeId(node.id)}', event)">${isExpanded ? '−' : '+' + children.length}</button>` : ''}
+    </div>`;
+    if (children.length > 0 && isExpanded) {
+      html += children.map(ch => renderCompactSubtree(ch, depth + 1)).join('');
+    }
+    return html;
+  }
+
+  function shareLineageWhatsApp(id) {
+    const m = members.find(x => x.id === id);
+    if (!m) return;
+    const path = getAncestorsPath(id).map(p => getFirstName(p));
+    const metaLine = m.id === 'ROOT' ? '(الجد الأكبر)' : `(${m.branch} - الجيل ${m.generation})`;
+    const text = `🌳 *شجرة عائلة خليل | الأشراف*\n\nسلسلة نسب: *${path[0]}*\n` +
+      (path.length > 1 ? path.slice(1).map(n => `*↵* ${n}`).join('\n') + '\n\n' : '\n') +
+      `📜 ${FIXED_LINEAGE_PREAMBLE}\n\n` + metaLine;
+    const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function openProfile(id) {
+    const m = members.find(x => x.id === id);
+    if (!m) return;
+    const showPrivate = isAdmin || !hideContacts;
+    const color = getBranchColor(m.branch);
+    const path = getAncestorsPath(m.id);
+    const verticalHtml = path.map((p, idx) => {
+      let role = idx === 0 ? `جيل ${p.generation}` : (idx === 1 ? 'الأب' : (p.id === 'ROOT' ? 'الجد الأكبر' : ''));
+      return `<div class="v-step ${idx === 0 ? 'self' : ''}" onclick="openProfile('${safeId(p.id)}')">
+        <span>${idx === 0 ? '' : '<strong class="bold-arrow">↵</strong> '}${escapeHtml(getFirstName(p))}</span>
+        ${role ? `<span class="role">${escapeHtml(role)}</span>` : ''}
+      </div>`;
+    }).join('');
+
+    document.getElementById('mName').textContent = getFirstName(m);
+    document.getElementById('mBody').innerHTML = `
+      <div class="lineage-box">
+        <div class="lineage-title">📜 سلسلة النسب الكاملة (عمودي من الشجرة):</div>
+        <div class="v-lineage" style="margin-top:4px">${verticalHtml}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          ${m.id !== 'ROOT' ? `<button class="btn btn-primary btn-sm" onclick="focusMemberPath('${safeId(m.id)}')">🎯 تحديد مساري</button>` : ''}
+          <button class="btn btn-whatsapp btn-sm" onclick="shareLineageWhatsApp('${safeId(m.id)}')">📲 مشاركة نسبي على واتساب</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadLineageCardImage('${safeId(m.id)}')">🖼️ بطاقة نسب (صورة)</button>
+          <button class="btn btn-outline btn-sm" onclick="printLineagePDF()">🖨️ طباعة / PDF</button>
+        </div>
+        <div class="preamble-box"><b>بسم الله الرحمن الرحيم</b><br>${escapeHtml(FIXED_LINEAGE_PREAMBLE)}</div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px">
+        <span class="b-tag" style="background:${color}">${escapeHtml(m.branch)}</span>
+        <span class="gen-badge">الجيل ${m.generation}</span>
+        ${m.lineageType === 'أم' ? '<span class="maternal-badge">من ناحية الأم</span>' : ''}
+        <span style="font-size:12px; color:var(--muted)">${escapeHtml(m.status)}</span>
+      </div>
+      <div style="font-size:calc(14px * var(--scale)); line-height:1.9">
+        <div><b>الأم:</b> ${escapeHtml(m.motherName || '—')}</div>
+        ${m.maritalStatus ? `<div><b>الحالة الاجتماعية:</b> ${escapeHtml(m.maritalStatus)}</div>` : ''}
+        ${m.spouseName ? `<div><b>الزوج / الزوجة:</b> ${escapeHtml(m.spouseName)}</div>` : ''}
+        ${m.childrenCount ? `<div><b>عدد الأولاد:</b> ${escapeHtml(m.childrenCount)}</div>` : ''}
+        <div><b>تاريخ الميلاد:</b> ${escapeHtml(m.dob || '—')}</div>
+        <div><b>المؤهل:</b> ${escapeHtml(m.edu || '—')}</div>
+        <div><b>الوظيفة:</b> ${escapeHtml(m.job || '—')}</div>
+        <div><b>الإقامة:</b> ${escapeHtml(m.city || '—')}</div>
+        ${adminRole === 'super' ? `<div><b>الرقم القومي (الأدمن الرئيسي فقط):</b> ${escapeHtml(m.nationalId || '—')}</div>` : ''}
+        ${showPrivate
+          ? `<div><b>الموبايل:</b> ${escapeHtml(m.phone || '—')}</div><div><b>البريد:</b> ${escapeHtml(m.email || '—')}</div>`
+          : `<div style="margin-top:8px; padding:8px; background:#f8fafc; border-radius:8px; font-size:12px; color:var(--muted)">🔒 الموبايل والبريد والرقم القومي مخفية للخصوصية</div>`
+        }
+      </div>
+    `;
+    document.getElementById('profileModal').classList.add('open');
+  }
+
+  // Relation Finder
+  function populateRelationSelects() {
+    const opts = members.filter(m => m.id !== 'ROOT').map(m =>
+      `<option value="${safeId(m.id)}">${escapeHtml(m.fullName)} (${escapeHtml(m.branch)} - جيل ${m.generation})</option>`
+    ).join('');
+    const a = document.getElementById('relPersonA');
+    const b = document.getElementById('relPersonB');
+    const prevA = a.value, prevB = b.value;
+    a.innerHTML = opts;
+    b.innerHTML = opts;
+    if (prevA) a.value = prevA;
+    if (prevB) b.value = prevB;
+    else if (b.options.length > 1) b.selectedIndex = b.options.length - 1;
+  }
+
+  function calculateRelation() {
+    const idA = document.getElementById('relPersonA').value;
+    const idB = document.getElementById('relPersonB').value;
+    const out = document.getElementById('relationOutput');
+    if (idA === idB) {
+      out.innerHTML = `<div class="rel-result"><b>نفس الشخص!</b> اختر شخصين مختلفين.</div>`;
+      return;
+    }
+    const pathA = getAncestorsPath(idA);
+    const pathB = getAncestorsPath(idB);
+    let lca = null, dA = 0, dB = 0;
+    for (let i = 0; i < pathA.length; i++) {
+      const j = pathB.findIndex(p => p.id === pathA[i].id);
+      if (j !== -1) {
+        lca = pathA[i];
+        dA = i;
+        dB = j;
+        break;
+      }
+    }
+    let desc = '';
+    if (dA === 0) desc = `${escapeHtml(getFirstName(pathB[0]))} من ذرية ${escapeHtml(getFirstName(pathA[0]))} (فرق ${dB} أجيال)`;
+    else if (dB === 0) desc = `${escapeHtml(getFirstName(pathA[0]))} من ذرية ${escapeHtml(getFirstName(pathB[0]))} (فرق ${dA} أجيال)`;
+    else if (dA === 1 && dB === 1) desc = 'إخوة / أشقاء (نفس الأب)';
+    else if (dA === 2 && dB === 2) desc = 'أولاد عم (نفس الجد)';
+    else if ((dA === 1 && dB === 2) || (dA === 2 && dB === 1)) desc = 'عم / عمة وابن أخ';
+    else desc = `أقارب يجمعهما الجد المشترك (${escapeHtml(getFirstName(lca))})`;
+
+    out.innerHTML = `<div class="rel-result">
+      <div style="font-size:15px; font-weight:800; color:var(--primary); margin-bottom:6px">${desc}</div>
+      <div style="font-size:13px;"><b>أقرب جد مشترك:</b> ${escapeHtml(lca ? lca.fullName : 'خليل')}</div>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;">المسافة في الشجرة: ${dA} خطوات من ${escapeHtml(getFirstName(pathA[0]))} • ${dB} خطوات من ${escapeHtml(getFirstName(pathB[0]))}</div>
+    </div>`;
+  }
+
+  // Stats
+  function renderStats() {
+    const active = members.filter(m => m.id !== 'ROOT');
+    const maxGen = active.length ? Math.max(...active.map(m => m.generation)) : 0;
+    const alive = active.filter(m => m.status === 'على قيد الحياة').length;
+    const deceased = active.length - alive;
+    document.getElementById('statsKPIs').innerHTML = `
+      <div class="kpi-card"><div class="num">${active.length}</div><div class="lbl">إجمالي المسجلين</div></div>
+      <div class="kpi-card"><div class="num" style="color:var(--success)">${alive}</div><div class="lbl">على قيد الحياة</div></div>
+      <div class="kpi-card"><div class="num" style="color:#475569">${deceased}</div><div class="lbl">رحمهم الله</div></div>
+      <div class="kpi-card"><div class="num">${maxGen}</div><div class="lbl">عدد الأجيال</div></div>
+    `;
+
+    // Branch stats
+    const bHtml = BRANCHES.map(b => {
+      const cnt = active.filter(m => m.branch === b.id).length;
+      const pct = active.length ? Math.round((cnt / active.length) * 100) : 0;
+      return `<div class="stat-row"><span><b>${b.id}</b></span><div class="stat-bar-wrap"><div class="stat-bar" style="width:${pct}%; background:${b.color}"></div></div><span>${cnt} (${pct}%)</span></div>`;
+    }).join('');
+    document.getElementById('branchStats').innerHTML = bHtml;
+
+    // Gen stats
+    const genMap = {};
+    active.forEach(m => { genMap[m.generation] = (genMap[m.generation] || 0) + 1; });
+    document.getElementById('genStats').innerHTML = Object.keys(genMap).sort().map(g => {
+      const pct = Math.round((genMap[g] / active.length) * 100);
+      return `<div class="stat-row"><span><b>الجيل ${g}</b></span><div class="stat-bar-wrap"><div class="stat-bar" style="width:${pct}%"></div></div><span>${genMap[g]}</span></div>`;
+    }).join('');
+
+    // Top First Names
+    const nameMap = {};
+    active.forEach(m => { const fn = getFirstName(m); nameMap[fn] = (nameMap[fn] || 0) + 1; });
+    const topNames = Object.entries(nameMap).sort((a,b) => b[1] - a[1]).slice(0, 6);
+    document.getElementById('nameStats').innerHTML = topNames.map(([n, c]) =>
+      `<div class="stat-row"><span>${escapeHtml(n)}</span><span class="gen-badge">${c} مرة</span></div>`
+    ).join('') || '<p style="color:var(--muted)">لا توجد بيانات كافية</p>';
+
+    // Cities
+    const cityMap = {};
+    active.forEach(m => { if (m.city) cityMap[m.city] = (cityMap[m.city] || 0) + 1; });
+    const topCities = Object.entries(cityMap).sort((a,b) => b[1] - a[1]).slice(0, 6);
+    document.getElementById('cityStats').innerHTML = topCities.map(([c, n]) =>
+      `<div class="stat-row"><span>${escapeHtml(c)}</span><span class="gen-badge">${n} فرد</span></div>`
+    ).join('') || '<p style="color:var(--muted)">لم يتم تسجيل مدن بعد</p>';
+  }
+
+  // Form helpers
+  function populateParentDropdown() {
+    const branch = document.getElementById('fBranch').value;
+    const sel = document.getElementById('fParentId');
+    sel.innerHTML = `<option value="">-- غير موجود بالقائمة / لا أعرف --</option>`;
+    members.filter(m => m.id !== 'ROOT' && (!branch || m.branch === branch)).forEach(m => {
+      sel.innerHTML += `<option value="${safeId(m.id)}">${escapeHtml(m.fullName)} (جيل ${m.generation})</option>`;
+    });
+    toggleAncestorsSection();
+  }
+
+  let ancestorCount = 2;
+  const MAX_EXTRA_ANCESTORS = 8;
+  function addAncestorField() {
+    if (document.querySelectorAll('.extra-ancestor').length >= MAX_EXTRA_ANCESTORS) {
+      showToast('الحد الأقصى لعدد الأجداد الإضافيين هو ' + MAX_EXTRA_ANCESTORS);
+      return;
+    }
+    ancestorCount++;
+    const wrap = document.getElementById('extraAncestorsWrap');
+    const div = document.createElement('div');
+    div.style.display = 'flex'; div.style.gap = '8px'; div.style.alignItems = 'center';
+    div.innerHTML = `
+      <input type="text" class="form-control extra-ancestor" placeholder="اسم الجد رقم ${ancestorCount} (اختياري)" maxlength="50" oninput="updateFullNamePreview()">
+      <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove(); updateFullNamePreview();">حذف</button>
+    `;
+    wrap.appendChild(div);
+  }
+
+
+  function getSelectedLineageType() {
+    const checked = document.querySelector('input[name="lineageType"]:checked');
+    return checked ? checked.value : 'أب';
+  }
+
+  function toggleLineageType() {
+    const lType = getSelectedLineageType();
+    const fieldsWrap = document.getElementById('familyFormFields');
+    const notFamBox = document.getElementById('notFamilyMessage');
+    const parentLabel = document.getElementById('fParentLabel');
+    const submitBtn = document.getElementById('submitFormBtn');
+
+    if (lType === 'غير منتمي') {
+      fieldsWrap.style.display = 'none';
+      notFamBox.style.display = 'block';
+      if (submitBtn) submitBtn.disabled = true;
+      return;
+    }
+
+    fieldsWrap.style.display = 'block';
+    notFamBox.style.display = 'none';
+    if (submitBtn) submitBtn.disabled = false;
+
+    const branchLabel = document.getElementById('fBranchLabel');
+    if (lType === 'أم') {
+      if (branchLabel) branchLabel.innerHTML = 'مجموعة الأم (الفرع الذي تنتمي إليه والدتك) <span class="req">*</span>';
+      parentLabel.textContent = 'اختر الأم / الجدة من الشجرة (للربط من ناحية الأم)';
+    } else {
+      if (branchLabel) branchLabel.innerHTML = 'الاسم الأساسي (المجموعة) <span class="req">*</span>';
+      parentLabel.textContent = 'الأب مسجل مسبقاً؟ (للربط المباشر)';
+    }
+    toggleAncestorsSection();
+  }
+
+  function toggleAncestorsSection() {
+    const lType = getSelectedLineageType();
+    const parentId = document.getElementById('fParentId').value;
+    const sec = document.getElementById('manualAncestorsSection');
+    if (lType === 'أم') {
+      sec.style.display = 'block';
+      document.getElementById('fFatherFirst').required = true;
+      document.getElementById('fGrand1').required = true;
+    } else {
+      document.getElementById('fFatherFirst').required = !parentId;
+      document.getElementById('fGrand1').required = !parentId;
+      sec.style.display = parentId ? 'none' : 'block';
+    }
+    updateFullNamePreview();
+  }
+
+  function getFullNameParts() {
+    const lType = getSelectedLineageType();
+    const first = document.getElementById('fFirstName').value.trim();
+    const parentId = document.getElementById('fParentId').value;
+    if (parentId && lType === 'أب') {
+      const ancestorNames = getAncestorsPath(parentId).map(p => getFirstName(p)).filter(Boolean);
+      return { fullName: [first, ...ancestorNames].filter(Boolean).join(' '), fatherName: ancestorNames.join(' ') };
+    }
+    const father = document.getElementById('fFatherFirst').value.trim();
+    const g1 = document.getElementById('fGrand1').value.trim();
+    const g2 = document.getElementById('fGrand2').value.trim();
+    const extras = Array.from(document.querySelectorAll('.extra-ancestor')).map(i => i.value.trim()).filter(Boolean);
+    const parts = [first, father, g1, g2, ...extras].filter(Boolean);
+    return { fullName: parts.join(' '), fatherName: parts.slice(1).join(' ') };
+  }
+
+  function updateFullNamePreview() {
+    const { fullName } = getFullNameParts();
+    document.getElementById('fullNamePreview').textContent = fullName ? 'الاسم الكامل المسجل: ' + fullName : '';
+  }
+
+  function toggleMaritalFields() {
+    const ms = document.getElementById('fMaritalStatus').value;
+    const isMarriedOrSeparated = (ms === 'متزوج' || ms === 'منفصل / مطلق' || ms === 'أرمل');
+    const spouseGroup = document.getElementById('spouseNameGroup');
+    const childrenGroup = document.getElementById('childrenCountGroup');
+    const dynWrap = document.getElementById('dynamicChildrenWrap');
+    const spouseLabel = document.getElementById('spouseNameLabel');
+
+    if (isMarriedOrSeparated) {
+      spouseGroup.style.display = 'block';
+      childrenGroup.style.display = 'block';
+      const gender = document.getElementById('fGender').value;
+      if (ms === 'متزوج') spouseLabel.textContent = gender === 'أنثى' ? 'اسم الزوج' : 'اسم الزوجة';
+      else if (ms === 'منفصل / مطلق') spouseLabel.textContent = 'اسم الزوج / الزوجة السابق (اختياري)';
+      else spouseLabel.textContent = 'اسم الزوج / الزوجة الراحل (اختياري)';
+      renderDynamicChildrenInputs();
+    } else {
+      spouseGroup.style.display = 'none';
+      childrenGroup.style.display = 'none';
+      dynWrap.style.display = 'none';
+      document.getElementById('fSpouseName').value = '';
+      document.getElementById('fChildrenCount').value = '0';
+      document.getElementById('dynamicChildrenRows').innerHTML = '';
+    }
+  }
+
+  function renderDynamicChildrenInputs() {
+    const countRaw = parseInt(document.getElementById('fChildrenCount').value, 10);
+    const count = isNaN(countRaw) ? 0 : Math.min(15, Math.max(0, countRaw));
+    const wrap = document.getElementById('dynamicChildrenWrap');
+    const rows = document.getElementById('dynamicChildrenRows');
+
+    if (count <= 0) {
+      wrap.style.display = 'none';
+      rows.innerHTML = '';
+      return;
+    }
+    wrap.style.display = 'block';
+
+    // Preserve existing values if user changes count
+    const existing = Array.from(rows.querySelectorAll('.child-dyn-row')).map(r => ({
+      name: r.querySelector('.d-child-name').value,
+      gender: r.querySelector('.d-child-gender').value,
+      dob: r.querySelector('.d-child-dob').value
+    }));
+
+    let out = '';
+    for (let i = 0; i < count; i++) {
+      const prev = existing[i] || { name: '', gender: 'ذكر', dob: '' };
+      out += `<div class="child-dyn-row">
+        <div><label>اسم الطفل رقم ${i + 1} <span class="req">*</span></label><input type="text" class="form-control d-child-name" maxlength="100" value="${escapeHtml(prev.name)}" placeholder="الاسم الأول أو الكامل" required></div>
+        <div><label>النوع</label><select class="form-control d-child-gender"><option value="ذكر" ${prev.gender === 'ذكر' ? 'selected' : ''}>ذكر (ابن)</option><option value="أنثى" ${prev.gender === 'أنثى' ? 'selected' : ''}>أنثى (ابنة)</option></select></div>
+        <div><label>تاريخ الميلاد</label><input type="date" class="form-control d-child-dob" value="${escapeHtml(prev.dob)}"></div>
+      </div>`;
+    }
+    rows.innerHTML = out;
+  }
+
+  function toggleMotherInput() {
+    const choice = document.querySelector('input[name="motherChoice"]:checked').value;
+    const inp = document.getElementById('fMotherName');
+    if (choice === 'hide') { inp.value = ''; inp.disabled = true; inp.placeholder = 'تم اختيار عدم ذكر اسم الأم'; }
+    else { inp.disabled = false; inp.placeholder = 'اسم الأم بالكامل (اختياري)'; }
+  }
+
+  const MAX_RELATIVES = 15;
+  function addRelativeRow() {
+    if (document.querySelectorAll('.relative-row').length >= MAX_RELATIVES) {
+      showToast('الحد الأقصى لعدد الأقارب المضافين في الطلب الواحد هو ' + MAX_RELATIVES);
+      return;
+    }
+    const div = document.createElement('div');
+    div.className = 'relative-row';
+    div.innerHTML = `
+      <div><label>صلة القرابة</label><select class="form-control rel-type"><option>ابن</option><option>ابنة</option><option>أخ</option><option>أخت</option></select></div>
+      <div><label>الاسم</label><input type="text" class="form-control rel-name" placeholder="الاسم بالكامل" maxlength="100"></div>
+      <div><label>تاريخ الميلاد</label><input type="date" class="form-control rel-dob"></div>
+      <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">حذف</button>
+    `;
+    document.getElementById('relativesContainer').appendChild(div);
+  }
+
+  async function handleMemberSubmit(e) {
+    e.preventDefault();
+    const lineageType = getSelectedLineageType();
+    if (lineageType === 'غير منتمي') {
+      alert('هذا الموقع مخصص لأفراد وذرية شجرة عائلة خليل فقط.');
+      return;
+    }
+    const lastSubmitAt = Number(safeGet('khalil_last_submit_at', 0));
+    if (Date.now() - lastSubmitAt < 10000) {
+      alert('يرجى الانتظار 10 ثوانٍ قبل إرسال طلب جديد.');
+      return;
+    }
+
+    const submitterPhoneVal = document.getElementById('fSubmitterPhone').value.trim();
+    if (!/^01[0125]\d{8}$/.test(submitterPhoneVal)) {
+      alert('يرجى إدخال رقم موبايل مصري صحيح (11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015) لمُدخل البيانات.');
+      return;
+    }
+    const optionalPhoneVal = document.getElementById('fPhone').value.trim();
+    if (optionalPhoneVal && !/^01[0125]\d{8}$/.test(optionalPhoneVal)) {
+      alert('رقم الموبايل الاختياري غير صحيح (يجب أن يكون 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015).');
+      return;
+    }
+
+    const nid = document.getElementById('fNationalId').value.trim();
+    if (nid) {
+      if (!/^\d{14}$/.test(nid)) { alert('الرقم القومي يجب أن يتكون من 14 رقماً صحيحاً.'); return; }
+      if (members.some(m => m.nationalId === nid) || pending.some(p => p.nationalId === nid)) {
+        alert('هذا الرقم القومي مسجل بالفعل لمنع التكرار.'); return;
+      }
+    }
+    const maritalStatus = document.getElementById('fMaritalStatus').value;
+    const spouseName = document.getElementById('fSpouseName').value.trim();
+    const childrenCount = Math.min(15, Math.max(0, parseInt(document.getElementById('fChildrenCount').value, 10) || 0));
+
+    const relatives = [];
+    document.querySelectorAll('.child-dyn-row').forEach(r => {
+      const cName = r.querySelector('.d-child-name').value.trim();
+      if (cName) {
+        const cGender = r.querySelector('.d-child-gender').value;
+        relatives.push({
+          relation: cGender === 'أنثى' ? 'ابنة' : 'ابن',
+          name: cName,
+          gender: cGender,
+          dob: r.querySelector('.d-child-dob').value
+        });
+      }
+    });
+    document.querySelectorAll('.relative-row').forEach(r => {
+      const name = r.querySelector('.rel-name').value.trim();
+      if (name) {
+        const type = r.querySelector('.rel-type').value;
+        relatives.push({ relation: type, name, gender: (type === 'ابنة' || type === 'أخت') ? 'أنثى' : 'ذكر', dob: r.querySelector('.rel-dob').value });
+      }
+    });
+    const { fullName, fatherName } = getFullNameParts();
+    const motherChoice = document.querySelector('input[name="motherChoice"]:checked').value;
+    const motherVal = motherChoice === 'hide' ? 'غير معلن' : (document.getElementById('fMotherName').value.trim() || '—');
+
+    const submitBtn = document.getElementById('submitFormBtn');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'جاري الإرسال...'; }
+
+    const newRecord = {
+      reqId: 'REQ-' + Date.now(),
+      branch: document.getElementById('fBranch').value,
+      lineageType,
+      fullName, gender: document.getElementById('fGender').value, status: document.getElementById('fStatus').value,
+      parentId: document.getElementById('fParentId').value || '',
+      fatherName, motherName: motherVal, nationalId: nid,
+      maritalStatus, spouseName, childrenCount,
+      dob: document.getElementById('fDob').value, edu: document.getElementById('fEdu').value.trim(),
+      job: document.getElementById('fJob').value.trim(), phone: document.getElementById('fPhone').value.trim(),
+      email: document.getElementById('fEmail').value.trim(), city: document.getElementById('fCity').value.trim(),
+      relatives, submittedBy: document.getElementById('fSubmittedBy').value.trim(),
+      submitterPhone: document.getElementById('fSubmitterPhone').value.trim(),
+      submittedAt: new Date().toLocaleDateString('ar-EG')
+    };
+
+    const cloudRes = await sendPendingToCloud(newRecord);
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'إرسال البيانات لمراجعة الأدمن ✓'; }
+    if (!cloudRes || !cloudRes.ok) {
+      alert((cloudRes && cloudRes.error) ? cloudRes.error : 'تعذر إرسال البيانات للسيرفر. تأكد من الاتصال بالإنترنت وحاول مجدداً.');
+      return;
+    }
+    safeSet('khalil_last_submit_at', Date.now());
+
+    if (!isCloudEnabled()) {
+      pending.unshift(newRecord);
+      saveState();
+    }
+    e.target.reset();
+    document.getElementById('relativesContainer').innerHTML = '';
+    document.getElementById('dynamicChildrenRows').innerHTML = '';
+    document.getElementById('dynamicChildrenWrap').style.display = 'none';
+    toggleMaritalFields();
+    document.getElementById('extraAncestorsWrap').innerHTML = '';
+    document.getElementById('fullNamePreview').textContent = '';
+    ancestorCount = 2;
+    toggleMotherInput();
+    toggleAncestorsSection();
+    showToast('تم إرسال البيانات بنجاح وهي الآن بانتظار مراجعة الأدمن ✓');
+    switchView('tree');
+  }
+
+  // Admin
+  function renderAdmin() {
+    if (!isAdmin) { switchView('tree'); return; }
+    const isSuper = adminRole === 'super';
+    const roleHeader = document.getElementById('adminRoleHeader');
+    if (roleHeader) {
+      roleHeader.innerHTML = isSuper
+        ? '🛡️ الأدمن الرئيسي <span class="gen-badge">صلاحيات كاملة</span>'
+        : `🛡️ مشرف مجموعة <b>${escapeHtml(adminBranch)}</b> <span class="maternal-badge">مراجعة وموافقة فقط</span>`;
+    }
+    const privacyWrap = document.getElementById('superPrivacyWrap');
+    if (privacyWrap) privacyWrap.style.display = isSuper ? 'block' : 'none';
+    document.querySelectorAll('.super-only').forEach(el => {
+      el.style.display = isSuper ? 'inline-flex' : 'none';
+    });
+
+    const visiblePending = pending
+      .map((p, idx) => ({ p, idx }))
+      .filter(({ p }) => isSuper || p.branch === adminBranch);
+    const visibleMembers = members.filter(m => m.id !== 'ROOT' && (isSuper || m.branch === adminBranch));
+    const maxGen = visibleMembers.length ? Math.max(...visibleMembers.map(m => m.generation)) : 0;
+
+    document.getElementById('adminKPIs').innerHTML = `
+      <div class="kpi-card"><div class="num">${visibleMembers.length}</div><div class="lbl">${isSuper ? 'المعتمدون' : 'أعضاء مجموعتك'}</div></div>
+      <div class="kpi-card"><div class="num" style="color:var(--warning)">${visiblePending.length}</div><div class="lbl">بانتظار المراجعة</div></div>
+      <div class="kpi-card"><div class="num">${maxGen}</div><div class="lbl">عدد الأجيال</div></div>
+      <div class="kpi-card"><div class="num">${isSuper ? BRANCHES.length : 1}</div><div class="lbl">${isSuper ? 'المجموعات' : adminBranch}</div></div>
+    `;
+
+    document.getElementById('pendingTableWrap').innerHTML = visiblePending.length ? `
+      <table><thead><tr><th>الاسم</th>${isSuper ? '<th>الرقم القومي</th>' : ''}<th>المجموعة</th><th>المُدخل</th><th>إجراء</th></tr></thead><tbody>
+        ${visiblePending.map(({ p, idx }) => `<tr>
+          <td><b>${escapeHtml(p.fullName)}</b></td>${isSuper ? `<td dir="ltr">${escapeHtml(p.nationalId || '—')}</td>` : ''}
+          <td><span class="b-tag" style="background:${getBranchColor(p.branch)}">${escapeHtml(p.branch)}</span></td>
+          <td>${escapeHtml(p.submittedBy)}<br><small>${escapeHtml(p.submitterPhone)}</small></td>
+          <td>
+            <button class="btn btn-success btn-sm" onclick="openApproveModal(${idx})">مراجعة واعتماد</button>
+            <button class="btn btn-danger btn-sm" onclick="rejectPending(${idx})">رفض</button>
+          </td>
+        </tr>`).join('')}
+      </tbody></table>` : `<p style="color:var(--muted)">لا توجد طلبات جديدة${isSuper ? '' : ' في مجموعة ' + escapeHtml(adminBranch)}.</p>`;
+
+    document.getElementById('approvedTableWrap').innerHTML = `
+      <table><thead><tr><th>الاسم</th>${isSuper ? '<th>الرقم القومي</th>' : ''}<th>الفرع</th><th>الجيل</th><th>الوظيفة</th><th>الموبايل</th><th>معتمد الطلب</th>${isSuper ? '<th>إدارة</th>' : ''}</tr></thead><tbody>
+        ${visibleMembers.map(m => `<tr>
+          <td><b>${escapeHtml(m.fullName)}</b></td>${isSuper ? `<td dir="ltr">${escapeHtml(m.nationalId || '—')}</td>` : ''}
+          <td><span class="b-tag" style="background:${getBranchColor(m.branch)}">${escapeHtml(m.branch)}</span></td>
+          <td>${m.generation}</td><td>${escapeHtml(m.job || '—')}</td><td>${escapeHtml(m.phone || '—')}</td>
+          <td>${m.approvedBy ? `${escapeHtml(m.approvedBy)}${m.approvedAt ? `<br><small style="color:var(--muted)">${escapeHtml(m.approvedAt)}</small>` : ''}` : '—'}</td>
+          ${isSuper ? `<td><button class="btn btn-outline btn-sm" onclick="openEditMemberModal('${safeId(m.id)}')">تعديل</button> <button class="btn btn-danger btn-sm" onclick="deleteApprovedMember('${safeId(m.id)}')">حذف</button></td>` : ''}
+        </tr>`).join('')}
+      </tbody></table>`;
+    const logWrap = document.getElementById('auditLogWrap');
+    if (logWrap) {
+      logWrap.innerHTML = adminLogs.length ? `
+        <table><thead><tr><th>التاريخ</th><th>المسؤول</th><th>العملية</th><th>التفاصيل</th></tr></thead><tbody>
+          ${adminLogs.map(row => `<tr><td>${escapeHtml(row[0] || '')}</td><td><b>${escapeHtml(row[1] || '')}</b></td><td>${escapeHtml(row[2] || '')}</td><td>${escapeHtml(row[3] || '')}</td></tr>`).join('')}
+        </tbody></table>` : `<p style="color:var(--muted)">لا توجد أحداث مسجلة بعد.</p>`;
+    }
+  }
+
+  function openApproveModal(idx) {
+    if (!isAdmin || !pending[idx]) return;
+    if (adminRole !== 'super' && pending[idx].branch !== adminBranch) {
+      alert('لا تملك صلاحية مراجعة طلبات خارج فرعك.'); return;
+    }
+    const p = pending[idx];
+    const normFirst = normalizeAr(getFirstName(p));
+    const possibleDup = members.find(m =>
+      m.id !== 'ROOT' &&
+      m.branch === p.branch &&
+      normalizeAr(getFirstName(m)) === normFirst
+    );
+    const dupHtml = possibleDup
+      ? `<div class="dup-warn">⚠️ تنبيه تكرار محتمل: يوجد شخص مسجل بنفس الاسم الأول (${escapeHtml(possibleDup.fullName)}) في مجموعة ${escapeHtml(possibleDup.branch)}.</div>`
+      : '';
+
+    const parentOpts = members.filter(m => m.id !== 'ROOT' && m.branch === p.branch)
+      .map(m => `<option value="${safeId(m.id)}" ${m.id === p.parentId ? 'selected' : ''}>${escapeHtml(m.fullName)} (جيل ${m.generation})</option>`).join('');
+    document.getElementById('approveFormBody').innerHTML = `
+      ${dupHtml}
+      <div class="form-group" style="margin-bottom:10px"><label>الاسم</label><input id="apName" class="form-control" value="${escapeHtml(p.fullName)}"></div>
+      <div class="form-group" style="margin-bottom:10px"><label>ربط بالأب:</label><select id="apParent" class="form-control">${parentOpts}</select></div>
+      <div style="text-align:left"><button id="confirmApproveBtn" class="btn btn-success" onclick="confirmApprove(${idx})">تأكيد الاعتماد ✓</button></div>`;
+    document.getElementById('approveModal').classList.add('open');
+  }
+
+  async function confirmApprove(idx) {
+    const btn = document.getElementById('confirmApproveBtn');
+    const resetBtn = () => {
+      if (btn) { btn.disabled = false; btn.textContent = 'تأكيد الاعتماد ✓'; }
+    };
+    if (btn) { btn.disabled = true; btn.textContent = 'جاري الاعتماد...'; }
+    if (!isAdmin || !pending[idx]) { resetBtn(); return; }
+    if (adminRole !== 'super' && pending[idx].branch !== adminBranch) {
+      alert('لا تملك صلاحية اعتماد طلبات خارج فرعك.'); resetBtn(); return;
+    }
+    const p = pending[idx];
+    const parentId = document.getElementById('apParent').value;
+    const parent = members.find(m => m.id === parentId);
+    if (parentId && !parent) {
+      alert('الأب المختار غير موجود في قاعدة البيانات.'); resetBtn(); return;
+    }
+    const approvedFullName = document.getElementById('apName').value.trim();
+    if (!approvedFullName) { alert('لا يمكن اعتماد طلب بدون اسم.'); resetBtn(); return; }
+
+    if (isCloudEnabled() && adminToken) {
+      try {
+        const res = await apiPost({
+          action: 'approve_pending',
+          token: adminToken,
+          reqId: p.reqId,
+          parentId: parentId || 'ROOT',
+          fullName: approvedFullName
+        });
+        if (!res || !res.ok) {
+          alert((res && res.error) ? res.error : 'تعذر الاعتماد على السيرفر.');
+          resetBtn();
+          return;
+        }
+        closeModal('approveModal');
+        await loadAdminDataFromCloud();
+        initUI();
+        showToast('تم اعتماد الفرد بنجاح على السيرفر ✓');
+      } catch (e) {
+        alert('تعذر الاتصال بالسيرفر. لم يتم تغيير البيانات.');
+        resetBtn();
+      }
+      return;
+    }
+
+    const newId = 'M-' + Date.now();
+    const gen = parent ? parent.generation + 1 : 2;
+    members.push({
+      id: newId, fullName: approvedFullName, branch: p.branch,
+      parentId: parentId || 'ROOT', lineageType: p.lineageType || 'أب', gender: p.gender, status: p.status, generation: gen,
+      fatherName: p.fatherName, motherName: p.motherName, nationalId: p.nationalId || '',
+      maritalStatus: p.maritalStatus || '', spouseName: p.spouseName || '', childrenCount: p.childrenCount || 0,
+      dob: p.dob, edu: p.edu, job: p.job, phone: p.phone, email: p.email, city: p.city,
+      submittedBy: p.submittedBy, submitterPhone: p.submitterPhone,
+      approvedBy: adminName || 'الأدمن',
+      approvedAt: new Date().toLocaleDateString('ar-EG')
+    });
+    (p.relatives || []).forEach((r, i) => {
+      if (r.relation === 'ابن' || r.relation === 'ابنة') {
+        members.push({
+          id: newId + '-C' + i, fullName: r.name, branch: p.branch, parentId: newId,
+          gender: r.gender, status: 'على قيد الحياة', generation: gen + 1, fatherName: p.fullName,
+          motherName: '', dob: r.dob, edu: '', job: '', phone: '', email: '', city: p.city,
+          submittedBy: p.submittedBy, submitterPhone: p.submitterPhone,
+          approvedBy: adminName || 'الأدمن',
+          approvedAt: new Date().toLocaleDateString('ar-EG')
+        });
+      }
+    });
+    pending.splice(idx, 1);
+    saveState();
+    closeModal('approveModal');
+    renderAdmin();
+    initUI();
+    showToast('تم اعتماد الفرد بنجاح! (وضع محلي)');
+  }
+
+  async function rejectPending(idx) {
+    if (!isAdmin || !pending[idx]) return;
+    if (adminRole !== 'super' && pending[idx].branch !== adminBranch) {
+      alert('لا تملك صلاحية تعديل طلبات خارج مجموعتك.'); return;
+    }
+    if (!confirm('رفض وحذف هذا الطلب؟')) return;
+    const targetReqId = pending[idx].reqId;
+    if (isCloudEnabled() && adminToken) {
+      try {
+        const res = await apiPost({ action: 'reject_pending', token: adminToken, reqId: targetReqId });
+        if (!res || !res.ok) {
+          alert((res && res.error) ? res.error : 'تعذر الرفض على السيرفر.');
+          return;
+        }
+        await loadAdminDataFromCloud();
+        showToast('تم رفض وحذف الطلب على السيرفر ✓');
+      } catch (e) {
+        alert('تعذر الاتصال بالسيرفر. لم يتم حذف الطلب.');
+      }
+      return;
+    }
+    pending.splice(idx, 1);
+    saveState();
+    renderAdmin();
+    showToast('تم رفض وحذف الطلب (وضع محلي)');
+  }
+
+  function togglePrivacy() {
+    if (adminRole !== 'super') { alert('هذه الصلاحية للأدمن الرئيسي فقط.'); return; }
+    hideContacts = document.getElementById('privacyToggle').checked;
+    saveState();
+    if (isCloudEnabled() && adminToken) {
+      apiPost({ action: 'toggle_privacy', token: adminToken, hideContacts }).catch(() => {});
+    }
+    showToast(hideContacts ? 'تم إخفاء بيانات التواصل عن العامة' : 'تم إظهار بيانات التواصل');
+  }
+
+  function backupJSON() {
+    if (adminRole !== 'super') { alert('هذه الصلاحية للأدمن الرئيسي فقط.'); return; }
+    const data = JSON.stringify({ members, pending, exportedAt: new Date().toISOString() }, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'khalil_family_backup.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    showToast('تم تنزيل النسخة الاحتياطية (JSON) ✓');
+  }
+
+  function exportToCSV() {
+    if (adminRole !== 'super') { alert('هذه الصلاحية للأدمن الرئيسي فقط.'); return; }
+    const headers = ['ID','الرقم القومي','الاسم','الفرع','الجيل','النوع','الحالة','الأب','الأم','تاريخ الميلاد','المؤهل','الوظيفة','الموبايل','البريد','المدينة','مدخل البيانات','معتمد الطلب','تاريخ الاعتماد'];
+    const rows = members.filter(m => m.id !== 'ROOT').map(m => [
+      m.id, m.nationalId || '', m.fullName, m.branch, m.generation, m.gender, m.status, m.fatherName, m.motherName, m.dob, m.edu, m.job, m.phone, m.email, m.city, m.submittedBy, m.approvedBy || '', m.approvedAt || ''
+    ].map(sanitizeCSVCell).join(','));
+    const csv = '\ufeff' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'khalil_family_tree.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+
+  function applyDarkMode() {
+    document.body.classList.toggle('dark', Boolean(darkMode));
+    const btn = document.getElementById('darkModeBtn');
+    if (btn) btn.textContent = darkMode ? '☀️' : '🌙';
+  }
+  function toggleDarkMode() {
+    darkMode = !darkMode;
+    safeSet('khalil_dark_v1', darkMode);
+    applyDarkMode();
+  }
+
+  function printLineagePDF() {
+    window.print();
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const words = text.split(' ');
+    const lines = [];
+    let current = '';
+    for (const w of words) {
+      const test = current ? current + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = w;
+      } else {
+        current = test;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  function downloadLineageCardImage(id) {
+    const m = members.find(x => x.id === id);
+    if (!m) return;
+    const canvas = document.createElement('canvas');
+    const W = 1080, H = 1350;
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Background gradient
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#042f2e');
+    grad.addColorStop(0.5, '#0f4c5c');
+    grad.addColorStop(1, '#0b1120');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Decorative gold border
+    ctx.strokeStyle = 'rgba(252, 211, 77, 0.75)';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.strokeStyle = 'rgba(252, 211, 77, 0.35)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(54, 54, W - 108, H - 108);
+
+    ctx.textAlign = 'center';
+    ctx.direction = 'rtl';
+
+    ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 34px Cairo, Arial, sans-serif';
+    ctx.fillText('بسم الله الرحمن الرحيم', W / 2, 130);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 54px Cairo, Arial, sans-serif';
+    ctx.fillText('شجرة عائلة خليل | الأشراف', W / 2, 205);
+
+    ctx.fillStyle = '#5eead4';
+    ctx.font = 'bold 28px Cairo, Arial, sans-serif';
+    ctx.fillText('سلامه • عبده • البدري • الشربيني • خليل', W / 2, 255);
+
+    // Divider
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(140, 290); ctx.lineTo(W - 140, 290); ctx.stroke();
+
+    // Person name
+    ctx.fillStyle = '#fde68a';
+    ctx.font = '800 46px Cairo, Arial, sans-serif';
+    ctx.fillText(getFirstName(m) + ' — فرع ' + m.branch + ' (الجيل ' + m.generation + ')', W / 2, 360);
+
+    // Vertical lineage with bold ↵
+    const path = getAncestorsPath(id).map(p => getFirstName(p));
+    let y = 435;
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = '700 30px Cairo, Arial, sans-serif';
+    const maxSteps = Math.min(path.length, 10);
+    for (let i = 0; i < maxSteps; i++) {
+      const label = i === 0 ? path[i] : '↵  ' + path[i];
+      ctx.fillText(label, W / 2, y);
+      y += 46;
+    }
+
+    // Preamble box
+    const boxY = Math.max(y + 20, 820);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fillRect(90, boxY, W - 180, 320);
+    ctx.strokeStyle = 'rgba(252, 211, 77, 0.5)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(90, boxY, W - 180, 320);
+
+    ctx.fillStyle = '#fef3c7';
+    ctx.font = '600 24px Cairo, Arial, sans-serif';
+    const lines = wrapCanvasText(ctx, FIXED_LINEAGE_PREAMBLE, W - 240);
+    let ly = boxY + 54;
+    for (const ln of lines) {
+      if (ly < boxY + 300) {
+        ctx.fillText(ln, W / 2, ly);
+        ly += 38;
+      }
+    }
+
+    // Footer
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 22px Cairo, Arial, sans-serif';
+    ctx.fillText('By Eng. Mohamed Salama © 2026', W / 2, H - 82);
+
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'khalil-lineage-' + getFirstName(m) + '.png';
+    a.click();
+    showToast('تم تحميل بطاقة النسب كصورة PNG ✓');
+  }
+
+  function handleImportData(e) {
+    if (adminRole !== 'super') { alert('هذه الصلاحية للأدمن الرئيسي فقط.'); return; }
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      const text = evt.target.result;
+      try {
+        if (file.name.endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed.members) && parsed.members.length > 0) {
+            members = parsed.members;
+            if (Array.isArray(parsed.pending)) pending = parsed.pending;
+            saveState();
+            initUI();
+            renderAdmin();
+            showToast('تم استيراد نسخة JSON الاحتياطية بنجاح ✓');
+          } else {
+            alert('ملف JSON غير صالح.');
+          }
+        } else if (file.name.endsWith('.csv')) {
+          const lines = text.split(/\r?\n/).filter(l => l.trim());
+          let added = 0;
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g, '').trim());
+            if (cols[2]) {
+              const id = cols[0] || ('IMP-' + Date.now() + '-' + i);
+              if (!members.some(m => m.id === id)) {
+                members.push({
+                  id, nationalId: cols[1] || '', fullName: cols[2],
+                  branch: cols[3] || 'خليل', generation: parseInt(cols[4], 10) || 6,
+                  gender: cols[5] || 'ذكر', status: cols[6] || 'على قيد الحياة',
+                  parentId: 'ROOT', fatherName: cols[7] || '', motherName: cols[8] || '',
+                  dob: cols[9] || '', edu: cols[10] || '', job: cols[11] || '',
+                  phone: cols[12] || '', email: cols[13] || '', city: cols[14] || '',
+                  submittedBy: cols[15] || 'استيراد CSV', approvedBy: adminName || 'الأدمن'
+                });
+                added++;
+              }
+            }
+          }
+          saveState();
+          initUI();
+          renderAdmin();
+          showToast('تم استيراد ' + added + ' عضو من ملف CSV ✓');
+        }
+      } catch (err) {
+        alert('تعذر قراءة الملف: ' + err.message);
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function openEditMemberModal(id) {
+    if (adminRole !== 'super') { alert('هذه الصلاحية للأدمن الرئيسي فقط.'); return; }
+    const m = members.find(x => x.id === id);
+    if (!m) return;
+    document.getElementById('editMemberBody').innerHTML = `
+      <div class="form-group" style="margin-bottom:10px"><label>الاسم بالكامل</label><input id="edName" class="form-control" value="${escapeHtml(m.fullName)}"></div>
+      <div class="form-group" style="margin-bottom:10px"><label>الوظيفة</label><input id="edJob" class="form-control" value="${escapeHtml(m.job || '')}"></div>
+      <div class="form-group" style="margin-bottom:10px"><label>المدينة</label><input id="edCity" class="form-control" value="${escapeHtml(m.city || '')}"></div>
+      <div class="form-group" style="margin-bottom:10px"><label>الحالة</label>
+        <select id="edStatus" class="form-control">
+          <option value="على قيد الحياة" ${m.status === 'على قيد الحياة' ? 'selected' : ''}>على قيد الحياة</option>
+          <option value="متوفى" ${m.status === 'متوفى' ? 'selected' : ''}>متوفى (رحمه الله)</option>
+        </select>
+      </div>
+      <div style="text-align:left"><button class="btn btn-success" onclick="saveEditedMember('${safeId(m.id)}')">حفظ التعديلات ✓</button></div>
+    `;
+    document.getElementById('editMemberModal').classList.add('open');
+  }
+
+  function saveEditedMember(id) {
+    const m = members.find(x => x.id === id);
+    if (!m) return;
+    m.fullName = document.getElementById('edName').value.trim() || m.fullName;
+    m.job = document.getElementById('edJob').value.trim();
+    m.city = document.getElementById('edCity').value.trim();
+    m.status = document.getElementById('edStatus').value;
+    saveState();
+    closeModal('editMemberModal');
+    renderAdmin();
+    initUI();
+    showToast('تم حفظ تعديل العضو بنجاح ✓');
+  }
+
+  function deleteApprovedMember(id) {
+    if (adminRole !== 'super') { alert('هذه الصلاحية للأدمن الرئيسي فقط.'); return; }
+    if (!confirm('هل أنت متأكد من حذف هذا العضو المعتمد من الشجرة؟')) return;
+    members = members.filter(x => x.id !== id);
+    saveState();
+    renderAdmin();
+    initUI();
+    showToast('تم حذف العضو ✓');
+  }
+
+  function populateFullNameSelect() {
+    const sel = document.getElementById('fullNameSelect');
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = members.filter(m => m.id !== 'ROOT').map(m =>
+      `<option value="${safeId(m.id)}">${escapeHtml(m.fullName)} (${escapeHtml(m.branch)} - جيل ${m.generation})</option>`
+    ).join('');
+    if (prev) sel.value = prev;
+    renderFullNameCard();
+  }
+
+  function buildSequentialName(id) {
+    const path = getAncestorsPath(id);
+    if (!path.length) return '';
+    return path.map((p, i) => {
+      const fn = getFirstName(p);
+      if (i === 0) return fn;
+      const prev = path[i - 1];
+      const connector = (prev.gender === 'أنثى' && i === 1) ? 'بنت ' : 'بن ';
+      return connector + fn;
+    }).join(' ');
+  }
+
+  function renderFullNameCard() {
+    const sel = document.getElementById('fullNameSelect');
+    const out = document.getElementById('fullNameOutput');
+    if (!sel || !out || !sel.value) return;
+    const m = members.find(x => x.id === sel.value);
+    if (!m) return;
+    const seq = buildSequentialName(m.id);
+    const color = getBranchColor(m.branch);
+    out.innerHTML = `<div class="rel-result" style="border-color:${color}">
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
+        <span class="b-tag" style="background:${color}">${escapeHtml(m.branch)}</span>
+        <span class="gen-badge">الجيل ${m.generation}</span>
+      </div>
+      <div id="seqFullNameText" style="font-size:calc(16px * var(--scale)); font-weight:800; line-height:1.9; color:var(--primary); margin-bottom:12px;">${escapeHtml(seq)}</div>
+      <div class="preamble-box" style="margin-bottom:12px;"><b>بسم الله الرحمن الرحيم</b><br>${escapeHtml(FIXED_LINEAGE_PREAMBLE)}</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="copyFullNameText()">📋 نسخ الاسم بالكامل</button>
+        <button type="button" class="btn btn-whatsapp btn-sm" onclick="shareLineageWhatsApp('${safeId(m.id)}')">📲 مشاركة نسبي على واتساب</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadLineageCardImage('${safeId(m.id)}')">🖼️ تحميل بطاقة نسب (صورة)</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="printLineagePDF()">🖨️ طباعة / PDF</button>
+      </div>
+    </div>`;
+  }
+
+  function copyFullNameText() {
+    const el = document.getElementById('seqFullNameText');
+    if (!el) return;
+    const txt = el.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ الاسم بالكامل ✓')).catch(() => showToast(txt));
+    } else {
+      showToast('تم تجهيز الاسم للنسخ');
+    }
+  }
+
+  function openReportModal() {
+    document.getElementById('reportModal').classList.add('open');
+  }
+
+  async function submitIssueReport(e) {
+    e.preventDefault();
+    const btn = document.getElementById('repSubmitBtn');
+    btn.disabled = true;
+    btn.textContent = 'جاري الإرسال...';
+    const data = {
+      name: document.getElementById('repName').value.trim(),
+      contact: document.getElementById('repContact').value.trim(),
+      type: document.getElementById('repType').value,
+      message: document.getElementById('repMessage').value.trim()
+    };
+    try {
+      if (isCloudEnabled()) {
+        const res = await apiPost({ action: 'report_issue', data });
+        if (!res || !res.ok) throw new Error((res && res.error) || 'فشل الإرسال');
+      } else {
+        adminLogs.unshift([new Date().toLocaleString('ar-EG'), data.name, 'بلاغ: ' + data.type, data.message]);
+        safeSet('khalil_logs_v1', adminLogs);
+      }
+      e.target.reset();
+      closeModal('reportModal');
+      showToast('تم إرسال البلاغ بنجاح ✓');
+    } catch (err) {
+      alert('تعذر إرسال البلاغ: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'إرسال البلاغ ✓';
+    }
+  }
+
+  applyDarkMode();
+
+  initUI();
+  loadFromCloud();
+</script>
+</body>
+</html>
